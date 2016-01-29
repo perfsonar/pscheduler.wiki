@@ -75,3 +75,7 @@ Note that the scheduler is dumb as a box of rocks and will raise an exception if
 All times are truncated to one-second boundaries.
 
 You cannot stop a run in progress, although that's coming in the future, too.
+
+If you want to peek at the results of runs, they're in the `run_result` table.  There will be API in the future for plucking this stuff out.
+
+
