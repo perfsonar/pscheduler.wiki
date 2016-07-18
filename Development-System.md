@@ -23,7 +23,7 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 1. On CentOS 6, `yum -y install openssh-clients`
 1. `yum -y upgrade`
 1. Reboot
-1. Copy the file {\tt scripts/system-prep} from the pScheduler source distribution onto the new machine and place it on the new system in `/tmp`.
+1. Copy the file `scripts/system-prep` from the pScheduler source distribution onto the new machine and place it on the new system in `/tmp`.
 1. If the system is a virtual machine hosted on VirtualBox on Linux or OS X and you wish to have your account and home directory available, configure the guest with a shared folder for your home directory and named to match your login (e.g., `/home/bob` as `bob`).  Then edit `system-prep`, uncomment and set the four environment variables at the top and attach the _VirtualBox Guest Additions_ CD image.
 1. `/tmp/system-prep`
 
@@ -45,7 +45,7 @@ Other than the installation of finished packages, the build process does not pro
 
 Once you have a system configured as described above, build and install pScheduler by doing the following:
 
-1. Copy the pScheduler source distribution onto the system.
+1. Copy the pScheduler source distribution (https://github.com/perfsonar/pscheduler/tarball/master) onto the system.
 1. Become `root`.
 1. Unpack the source distribution.
 1. `cd /path/to/pScheduler/sources`
