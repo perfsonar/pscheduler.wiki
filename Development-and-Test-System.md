@@ -4,6 +4,8 @@
 
 Development and test are supported on Red Hat Enterprise Linux and CentOS versions 6._x_ and 7._x_.  Note that for third-party tools maintained by Internet2, packages are not yet available for 7._x_.
 
+**Note:**  This build should not be done on an existing perfSONAR system, as there are a few incompatibilities that have yet to be resolved.
+
 # System Reqirements
 
 * 32- or 64-bit Intel CPU.  (64-bit recommended)
