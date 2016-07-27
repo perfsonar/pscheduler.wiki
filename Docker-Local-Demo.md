@@ -20,7 +20,9 @@ Download and prepare the demo script:
 
 Execute `./local-demo start`.  This will create three containers called `psc1`, `psc2` and `psc3` and put them on a private, internal network.
 
-Connect to the first container by executing `./local-demo login`.  You may connect to the others by specifying their names as an argument (e.g., `./local-demo login psc2`).
+Connect to the first container by executing `./local-demo login`.
+ * You may connect to the others by specifying their names as an argument (e.g., `./local-demo login psc2`).
+ * Disconnect from the container by exiting the shell (`exit` or `^D`).
 
 When you are through with the demo systems, remove them by executing `./local-demo stop`.
 
