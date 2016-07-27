@@ -96,3 +96,23 @@ Text Sent ....... Data sent at 2016-07-27 08:21:50.004755
 Text Received ... Data sent at 2016-07-27 08:21:50.004755
 Elapsed Time .... PT0.138862S
 ```
+
+## Measure throughput between the local node and another node
+
+```
+[demo@psc1 ~]$ psc task throughput -d psc2
+Task URL:
+https://psc1/pscheduler/tasks/f41d53c7-7a46-4ef0-9185-5f07ed085c3c
+Fetching first run...
+
+Next run:
+https://psc1/pscheduler/tasks/f41d53c7-7a46-4ef0-9185-5f07ed085c3c/runs/6357db6d-40de-4bb4-8828-9f0a753585dd
+Starts 2016-07-27T08:30:25Z (~6 seconds)
+Ends   2016-07-27T08:30:40Z (~14 seconds)
+
+Throughput Results
+Summary
+Interval       Throughput     Sent/Lost      Jitter         
+0.0 - 10.0     30.50 Gbps     None / None    None
+```
+
