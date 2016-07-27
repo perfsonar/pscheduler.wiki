@@ -102,7 +102,7 @@ Elapsed Time .... PT0.138862S
 ## Measure throughput between the local node and another node
 
 ```
-[demo@psc1 ~]$ psc task throughput -d psc2
+[demo@psc1 ~]$ psc task throughput --dest psc2
 Task URL:
 https://psc1/pscheduler/tasks/f41d53c7-7a46-4ef0-9185-5f07ed085c3c
 Fetching first run...
