@@ -51,58 +51,13 @@ sed -i -e 's/^ADD_BACKPLANE_HOSTS/#ADD_BACKPLANE_HOSTS/' scripts/system-prep
 
 make
 
+
 ```
 
-
-Build image:
+## Build, tag and push:
 ```
-docker build -t pscheduler-demo .
-```
-
-## Booting the Image
-
-Launch the image, naming it psc1:
-```
-docker run --detach --hostname psc1 --name psc1 pscheduler-demo
-```
-Connect and 
-```
-docker exec -i -t psc1 /bin/bash -c 'su - demo'
-```
-See if pScheduler works on the local machine:
-```
-psc task idle --duration PT1S
-```
-The output should look like this:
-```
-Task URL:
-https://psc1/pscheduler/tasks/4eb7d6e8-e4aa-4718-b718-95b8ca1da387
-Fetching first run...
-
-Next run:
-https://psc1/pscheduler/tasks/4eb7d6e8-e4aa-4718-b718-95b8ca1da387/runs/96e6cc94-2533-431e-b683-bedfb5321cd4
-Starts 2016-07-27T04:14:39Z (~8 seconds)
-Ends   2016-07-27T04:14:40Z (~0 seconds)
-
-Duration ... PT1S
-```
-Try a task that uses both:
-```
-psc task simplestream --timeout PT5S --dest psc2
-```
-Output should look like this:
-```
-Task URL:
-https://psc1/pscheduler/tasks/df8a2c74-3272-434c-a5f4-2a9acb73cced
-Fetching first run...
-
-Next run:
-https://psc1/pscheduler/tasks/df8a2c74-3272-434c-a5f4-2a9acb73cced/runs/22ed5c1e-db94-4fc4-ab0b-80491a86ed04
-Starts 2016-07-27T07:14:50Z (~6 seconds)
-Ends   2016-07-27T07:14:55Z (~4 seconds)
-
-Dawdled ......... P0D
-Text Sent ....... Data sent at 2016-07-27 07:14:50.507086
-Text Received ... Data sent at 2016-07-27 07:14:50.507086
-Elapsed Time .... PT0.130897S
+docker build -t perfsonar/pscheduler-demo:$(date +%Y%m%d) .
+docker tag perfsonar/pscheduler-demo:$(date +%Y%m%d) perfsonar/pscheduler-demo:latest
+docker push perfsonar/pscheduler-demo:$(date +%Y%m%d)
+docker push perfsonar/pscheduler-demo:latest
 ```
