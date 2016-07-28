@@ -1,63 +1,13 @@
 This page describes how to build a Docker container that runs a self-contained instance of pScheduler.
 
-It's mostly notes, so don't take it as gospel.
+This requires a 64-bit Linux system with the 3.x kernel and Docker installed and running.
 
-The host system must be CentOS 7 or later.
-
-The container must be in a 
-
-## System preparation
-
+## Build, Tag and Push
 ```
-# Configure the Docker repo
-tee /etc/yum.repos.d/docker.repo <<-'EOF'
-[dockerrepo]
-name=Docker Repository
-baseurl=https://yum.dockerproject.org/repo/main/centos/$releasever/
-enabled=1
-gpgcheck=1
-gpgkey=https://yum.dockerproject.org/gpg
-EOF
-
-# Install Docker
-yum -y install docker-engine
-
-# Start the daemon
-systemctl enable docker.service
-service docker start
-
-# Test it
-docker run hello-world
-```
-
-## Building the Container
-
-```
-# Grab CentOS 6.  Don't use 7; DBus is a hassle.
-docker pull centos:6
-
-# Start a container with a shell
-docker run -t -i centos:6 /bin/bash
-
-# Inside the container:
-
-yum -y install git
-git clone https://github.com/perfsonar/pscheduler.git
-
-cd pscheduler
-
-sed -i -e 's/^ADD_BACKPLANE_HOSTS/#ADD_BACKPLANE_HOSTS/' scripts/system-prep
-./scripts/system-prep
-
-make
-
-
-```
-
-## Build, tag and push:
-```
+curl -s -O https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/docker/Dockerfile
 docker build -t perfsonar/pscheduler-demo:$(date +%Y%m%d) .
 docker tag perfsonar/pscheduler-demo:$(date +%Y%m%d) perfsonar/pscheduler-demo:latest
+docker login
 docker push perfsonar/pscheduler-demo:$(date +%Y%m%d)
 docker push perfsonar/pscheduler-demo:latest
 ```
