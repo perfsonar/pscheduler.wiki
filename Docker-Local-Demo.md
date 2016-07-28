@@ -2,7 +2,7 @@ This page describes how to download and use the pscheduler-demo Docker container
 
 # Getting Started
 
-You will need a Linux system with access to the Internet and Docker installed.  Installation instructions for docker may be found at https://docs.docker.com/v1.11/engine/installation/linux.  This process has been tested on Docker running under CentOS 7.1 but should work on any distribution of 64-bit Linux Docker supports.
+You will need a Linux system with access to the Internet and Docker installed.  Installation instructions for docker may be found at https://docs.docker.com/v1.11/engine/installation/linux.  This process has been tested on Docker running under CentOS 7.1.  It should work on any distribution of 64-bit Linux which has a 3.x kernel and is supported by Docker.
 
 Log into your system as `root`.
 
