@@ -12,7 +12,7 @@ Make sure `wget` is installed:
  * On anything else:  Consult the documentation for your distribution.
 
 Download and prepare the demo script:
-  1.  `wget https://...`
+  1.  `wget -q https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/docker/local-demo`
   2.  `chmod +x ./local-demo`
 
 
