@@ -24,7 +24,7 @@ Connect to the first container by executing `./local-demo login`.
  * You may connect to the others by specifying their names as an argument (e.g., `./local-demo login psc2`).
  * Disconnect from the container by exiting the shell (`exit` or `^D`).
 
-When you are through with the demo systems, remove them by executing `./local-demo stop`.
+When you are finished with the containers, remove them by executing `./local-demo stop`.
 
 
 # Things to try with pScheduler
