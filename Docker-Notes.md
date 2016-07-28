@@ -1,6 +1,6 @@
 This page describes how to build a Docker container that runs a self-contained instance of pScheduler.
 
-This requires a 64-bit Linux system with the 3.x kernel and Docker installed and running.
+This requires a 64-bit Linux system with the 3.x kernel and Docker installed and running and that you have a DockerHub account which can push into the `perfsonar` repository.
 
 ## Build, Tag and Push
 
