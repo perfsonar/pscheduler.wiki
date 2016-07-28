@@ -6,13 +6,8 @@ You will need a Linux system with access to the Internet and Docker installed.  
 
 Log into your system as `root`.
 
-Make sure `wget` is installed:
- * On Red Hat and CentOS:  `yum -y install wget`
- * On Debian:  `apt-get install wget`
- * On anything else:  Consult the documentation for your distribution.
-
 Download and prepare the demo script:
-  1.  `wget -q https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/docker/local-demo`
+  1.  `curl -s -O https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/docker/local-demo`
   2.  `chmod +x ./local-demo`
 
 
