@@ -16,14 +16,14 @@ A short-form alias, `psc`, is provided and can be used as a substitute.  This wi
 
 ## Getting Help
 
-At all points in the command line, using the `--help` switch will cause pScheduler to display a synopsis of the command so far, available options and, where appropriate, examples.
+At all points along the command line, using the `--help` switch will cause pScheduler to display a synopsis of the command so far, available options and, where appropriate, examples.
 
 
 # Tasking Commands
 
 ## `task` - Run a task
 
-**Synopsis:**  `psc task ` _task-options_ _test-type_ `[` _test-options_ `]`
+**Synopsis:**  `psc task ` _task-options_ _test-type_ _test-options_
 
 This command submits a task to pScheduler.
 
@@ -40,9 +40,9 @@ This command submits a task to pScheduler.
 ### Selecting Tool(s) for Tasks
 
 By default, pScheduler will automatically select a tool for a task based on three factors:
-* Availability of tools on each of the participating nodes that can conduct the type of test requested.  For example, the `tracepath` tool is able to conduct `trace` tests, but the `iperf3` tool is not.
-* The ability of those tools to carry out the test according to the parameters.  Not all tools are capable of making good on all of the parameters.  For example, `traceroute` is capable of setting the number of hops allowed by adjusting the time to live but `tracepath` is not.  In a test where this is requested, `traceroute` will list itself as able to participate but `tracepath` will not.
-* A preference value hard-wired into each tool by its authors.  If multiple tools can carry out a task as requested, pScheduler will select one with the highest preference value or, in the event of a tie, the one that is alphabetically first.
+* Availability of tools on each of the participating nodes that can conduct the type of test requested.
+* The ability of those tools to carry out the test according to the parameters.  Not all tools are capable of making good on all of the parameters.  For example, `traceroute` is capable of setting the number of hops allowed by adjusting the time to live but `tracepath` is not.  In a `trace` test where this is requested, `traceroute` will list itself as able to participate but `tracepath` will not.
+* A preference value hard-wired into each tool by its authors.  If multiple tools can carry out a task as requested, pScheduler will select one with the highest preference value or, in the event of a tie, the one that is alphabetically first.  The preference value is used to promote the use of newer, better tools while still keeping older, deprecated tools available for situations where they're required.
 
 Using the `--tool` switch, the user can control what tool(s) pScheduler selects for a task:
 
@@ -52,7 +52,7 @@ This will specify that the `tracepath` tool should be used for running the test.
 
 `psc task --tool tracepath --tool paris-traceroute trace --dest www.perfsonar.net`
 
-Whether or not tools are specified, a task where no tool is capable of making the measurement will be rejected.
+Whether or not tools are specified, a task where no available tool is capable of making the measurement will be rejected.
 
 ### Repeating Tasks
 
