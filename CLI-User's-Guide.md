@@ -54,6 +54,19 @@ Whether or not tools are specified, a task where no tool is capable of making th
 
 ### Repeating Tasks
 
+Any pScheduler task can be configured to run repeatedly 
+
+* `--start` _timestamp_ - Run the first iteration of the task at _timestamp_.
+* `--repeat` _duration_ - Repeat runs at intervals of _duration_.
+* `--max-runs` _n_ - Allow the task to run up to _n_ times.
+* `--until` _timestamp_ - Repeat runs of the task until _timestamp_.
+* `--slip` _duration_ - Allow the start of each run to be as much as _duration_ later than their ideal scheduled time.
+
+For example, to measure round-trip time 50 times once per hour:
+`psc task --repeat PT1H --max-runs 50 rtt --dest pingme.example.com`
+
+It is strongly recommended that repeating tasks apply as much slip as is tolerable to allow pScheduler to work around scheduling conflicts.  Larger slip values will will give tasks a better chance of executing.  For example:  `psc task --repeat PT1H --slip PT30M rtt --dest pingme.example.com`
+
 
 ## `watch` - Monitor Runs of a Task
 
