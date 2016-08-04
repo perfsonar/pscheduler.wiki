@@ -8,11 +8,11 @@ You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] and 
 
 ## The `pscheduler` Command
 
-Everything in the pScheduler CLI begins by running the `pscheduler` program.
+Everything in the pScheduler CLI begins by running the `pscheduler` program:
 
 `% pscheduler`
 
-A handy alias, `psc` is provided which can be used as a substitute.  This will be used throughout the rest of this guide.
+A short-form alias, `psc`, is provided and can be used as a substitute.  This will be used throughout the rest of this guide.
 
 ## Getting Help
 
