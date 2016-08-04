@@ -1,4 +1,4 @@
-_This page is a work in progress._
+This page defines the terms used by pScheduler.
 
 # Definitions
 
