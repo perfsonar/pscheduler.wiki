@@ -59,7 +59,7 @@ Duration ... PT2S
 ## Simple TCP stream between the local node and another node
 
 ```
-demo@psc1 ~]$ psc task simplestream --timeout PT5S --dest psc2
+[demo@psc1 ~]$ psc task simplestream --timeout PT5S --dest psc2
 Task URL:
 https://psc1/pscheduler/tasks/0cebcd56-2625-43f7-b2d8-1d74bad73a63
 Fetching first run...
