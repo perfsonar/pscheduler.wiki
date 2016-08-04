@@ -6,6 +6,8 @@ TODO: Write this.
 
 You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] and [[data types|Data Types]] before proceeding.
 
+**NOTE:**  The CLI is not intended for programmatic control of pScheduler.  There is a ReST interface available for that purpose, and using that instead is strongly recommended.
+
 ## The `pscheduler` Command
 
 Everything in the pScheduler CLI begins by running the `pscheduler` program and specifying a command and, optionally, arguments:
@@ -21,9 +23,9 @@ At all points along the command line, using the `--help` switch will cause pSche
 
 # Tasking Commands
 
-## `task` - Run a task
+These commands are used to give pScheduler work to do, monitor progress and display the results.
 
-The commands listed below 
+## `task` - Run a task
 
 **Synopsis:**  `psc task [` _task-options_ `]` _test-type_ _test-options_
 
