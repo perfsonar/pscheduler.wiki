@@ -4,6 +4,8 @@
 
 TODO: Write this.
 
+You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] before proceeding.
+
 ## The `pscheduler` Command
 
 Everything in the pScheduler CLI begins by running the `pscheduler` program.
@@ -54,7 +56,7 @@ Whether or not tools are specified, a task where no tool is capable of making th
 
 ### Repeating Tasks
 
-Any pScheduler task can be configured to run repeatedly 
+Any pScheduler task can be configured to run repeatedly by adding options to the `task` command:
 
 * `--start` _timestamp_ - Run the first iteration of the task at _timestamp_.
 * `--repeat` _duration_ - Repeat runs at intervals of _duration_.
