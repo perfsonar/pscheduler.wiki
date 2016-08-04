@@ -1,8 +1,6 @@
-*This page is a work in progress.*
-
 # Introduction
 
-TODO: Write this.
+This page introduces bsic usage of the pScheduler command-line interface.
 
 You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] and [[data types|Data Types]] before proceeding.
 
