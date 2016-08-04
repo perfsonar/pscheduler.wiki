@@ -8,9 +8,9 @@ You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] and 
 
 ## The `pscheduler` Command
 
-Everything in the pScheduler CLI begins by running the `pscheduler` program:
+Everything in the pScheduler CLI begins by running the `pscheduler` program and specifying a command and, optionally, arguments:
 
-`% pscheduler`
+`% pscheduler` _command_ `[` _arguments_ `]`
 
 A short-form alias, `psc`, is provided and can be used as a substitute.  This will be used throughout the rest of this guide.
 
@@ -23,19 +23,35 @@ At all points along the command line, using the `--help` switch will cause pSche
 
 ## `task` - Run a task
 
-**Synopsis:**  `psc task ` _task-options_ _test-type_ _test-options_
+The commands listed below 
+
+**Synopsis:**  `psc task [` _task-options_ `]` _test-type_ _test-options_
 
 This command submits a task to pScheduler.
 
 ### The Basics
 
+The simplest task that can be run is a one-shot test with no special options, such as this one which conducts a round-trip time (`rtt`) test betwen the local host and `ps.example.net` and display the results:
+
 `psc task rtt --dest ps.example.net`
 
-`psc task throughput --dest there.example.org`
+Note that the `--dest` option following `rtt` is a _test option_ specific to the test type being requested.  Each test has its own set of options, so what follows the test type will vary.  Most tests that have an option in common that serves the same purpose have consistent names between them.  For example, any test that involves sending data to another host (`rtt`, `trace`, `throughput`, `latency`) will specify the other hosts using the `--dest` option.
 
-`psc task throughput --source here.example.org --dest there.example.org`
+The `task` command has a set of its own options (_task options_) that go before the test type.  These options are related to how the task is run rather than what test is being conducted.  For example, the `--quiet` switch suppresses the diagnostic information that is usually produced.
 
-`psc task throughput --source there.example.org --dest elsewhere.example.org`
+`psc task --quiet rtt --dest www.perfsonar.net`
+
+### Running Tests from Other Hosts
+
+Many tests have a `--source` switch which specifies where the test should originate:
+
+`host1%  psc task latency --source 12.34.56.78 --dest host3
+
+If the source is an address on another host, pScheduler will contact the pScheduler system on that host and attempt to submit the task there.  For example:
+
+`host1%  psc task latency --source host2 --dest host3`
+
+This will cause `host1` to contact `host2` ask it to measure latency between there and `host3`.
 
 ### Selecting Tool(s) for Tasks
 
@@ -69,10 +85,15 @@ For example, to measure round-trip time 50 times once per hour:
 
 It is strongly recommended that repeating tasks apply as much slip as is tolerable to allow pScheduler to work around scheduling conflicts.  Larger slip values will will give tasks a better chance of executing.  For example:  `psc task --repeat PT1H --slip PT30M rtt --dest pingme.example.com`
 
+**IMPORTANT NOTE:**  At this writing, there is no way to stop a repeating task.  This is planned for the first release, but in the mean time, please use this feature carefully.
 
 ## `watch` - Monitor Runs of a Task
 
 **Synopsis:**  `psc watch` _task-url_
+
+This command waits for runs of a task to complete and displays their results as they're produced.  The _task-url_ is the URL provided by the `task` command when a task is submitted.
+
+Breaking out of the program will have no effect on the task continuing to run.
 
 **Example:** `psc watch https://ps.example.org/pscheduler/tasks/f1fc3a56-080c-46ec-a777-91c26460a233`
 
