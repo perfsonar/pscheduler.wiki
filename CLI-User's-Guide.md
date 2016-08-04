@@ -4,7 +4,7 @@
 
 TODO: Write this.
 
-You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] before proceeding.
+You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] and [[data types|Data Types]] before proceeding.
 
 ## The `pscheduler` Command
 
