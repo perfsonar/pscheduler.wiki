@@ -45,7 +45,7 @@ The `task` command has a set of its own options (_task options_) that go before 
 
 Many tests have a `--source` switch which specifies where the test should originate:
 
-`host1%  psc task latency --source 12.34.56.78 --dest host3
+`host1%  psc task latency --source 12.34.56.78 --dest host3`
 
 If the source is an address on another host, pScheduler will contact the pScheduler system on that host and attempt to submit the task there.  For example:
 
