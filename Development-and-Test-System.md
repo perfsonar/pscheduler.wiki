@@ -1,10 +1,9 @@
-**Note:** This material is adapted from the _pScheduler Developer's Guide_, which is contained in the pScheduler sources.  That document is the official version, but this should be enough to get started without having to read through the LaTeX source.
-
 # Introduction
 
 Development and test are supported on Red Hat Enterprise Linux and CentOS versions 6._x_ and 7._x_.  Note that for third-party tools maintained by Internet2, packages are not yet available for 7._x_.
 
-**Note:**  This build should not be done on an existing perfSONAR system, as there are a few incompatibilities that have yet to be resolved.
+**Note:**  This procedure is intended to produce a standalone development environment for pScheduler and should not be done on an existing perfSONAR system.
+
 
 # System Reqirements
 
@@ -13,7 +12,8 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 * 10 GB disk
 * Network connection which can reach the Internet, specifically GitHub, the PostgreSQL YUM repository at http://download.postgresql.org and a RHEL or CentOS mirror.
 
-# Configuring a Development/Test System
+
+# Building a Development/Test System
 
 ## Install the Operating System
 
