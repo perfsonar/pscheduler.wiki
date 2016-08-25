@@ -1,15 +1,13 @@
 # Installing pScheduler from RPMs
 
-This page is notes for a work in progress.
-
-**NOTE:** This uses the nightly build, which may be unstable.
+**NOTE:** This uses the nightly build, which may be unstable.  These instructions will be changed to use the stable build once there is one.
 
 # Install and configure the OS
 
 # Install pScheduler
 
 ```
-#!/bin/sh
+#!/bin/sh -e
 
 # Determine the RHEL version without depending on lsb_release.
 REDHAT_RELEASE=$(sed -e 's/^.* \([0-9.]\+\) .*$/\1/' /etc/redhat-release)
