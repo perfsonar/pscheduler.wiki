@@ -37,4 +37,7 @@ enabled = 1
 protect = 0
 gpgcheck = 0
 EOF
+
+# pScheduler
+yum -y install httpd-wsgi-socket pscheduler-bundle-full
 ```
