@@ -98,6 +98,17 @@ Breaking out of the program will have no effect on the task continuing to run.
 **Example:** `psc watch https://ps.example.org/pscheduler/tasks/f1fc3a56-080c-46ec-a777-91c26460a233`
 
 
+## `result` - Get Run Results
+
+**Synopsis:** `psc result` _run-url_
+
+This command retrieves and displays the results of a previous run of a task.
+
+Note that pScheduler systems have a configurable retention period for old data (default one week), so run URLs will only be valid until the results have been purged from the system.
+
+**Example:**  `psc result https://somehost/pscheduler/tasks/8035c79c-5a08-41bf-8fef-639739d1850c/runs/f2ee21f2-e49b-40b1-be5f-ee6e7efc1640`
+
+
 # Other commands
 
 ## `debug` - Enable or Disable Debugging
