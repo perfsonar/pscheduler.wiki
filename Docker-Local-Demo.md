@@ -1,3 +1,5 @@
+**THE DOCKER CONTAINER IS CURRENTLY NOT WORKING.  SHOULD BE FIXED SHORTLY.**
+
 This page describes how to download and use the pscheduler-demo Docker container with multiple pScheduler nodes all running on the local host.
 
 # Getting Started
