@@ -40,7 +40,7 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 
 If the system is a virtual machine, this is a good point to create a snapshot or export it as an appliance.
 
-If the system is a VirtualBox VM and you intend to use a shared folder for development, the VM must have the ability to create symbolic links on those filesystems.  This requires at least VirtualBox verion 5.0.5 and can be enabled by executing executing the following command on the host:
+If the system is a VirtualBox VM and you intend to use a shared folder for development, the VM must have the ability to create symbolic links on those filesystems.  This requires at least VirtualBox verion 5.0.5 and can be enabled by executing executing the following command on the host while the guest is shut down:
 
 ```
 VBoxManage setextradata VM-NAME \
