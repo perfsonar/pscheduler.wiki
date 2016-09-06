@@ -30,6 +30,15 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 1. `yum -y upgrade`
 1. `poweroff`
 
+## Get the pScheduler Sources and Prepare the System
+
+1. Boot the system.
+1. SSH into the machine as `root`.
+1. `curl -s -O https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/system-prep`
+1. If the system is a virtual machine hosted on VirtualBox on Linux or OS X and you wish to have your account and home directory available, configure the guest with a shared folder for your home directory and named to match your login (e.g., `/home/bob` as `bob`).  Then edit `system-prep`, uncomment and set the four environment variables at the top and attach the _VirtualBox Guest Additions_ CD image.
+1. `sh ./system-prep`
+
+If the system is a virtual machine, this is a good point to create a snapshot or export it as an appliance.
 
 If the system is a VirtualBox VM and you intend to use a shared folder for development, the VM must have the ability to create symbolic links on those filesystems.  This requires at least VirtualBox verion 5.0.5 and can be enabled by executing executing the following command on the host:
 
@@ -38,20 +47,6 @@ VBoxManage setextradata VM-NAME \
     VBoxInternal2/SharedFoldersEnableSymlinksCreate/SHARE-NAME 1
 ```
 Where `VM-NAME` is the name of the VM and `SHARE-NAME` is the name of the share
-
-
-## Get the pScheduler Sources and Prepare the System
-
-1. Boot the system.
-1. SSH into the machine as `root`.
-1. `yum -y install git`
-1. `git clone https://github.com/perfsonar/pscheduler.git`
-1. `cp pscheduler/scripts/system-prep .`
-1. If the system is a virtual machine hosted on VirtualBox on Linux or OS X and you wish to have your account and home directory available, configure the guest with a shared folder for your home directory and named to match your login (e.g., `/home/bob` as `bob`).  Then edit `system-prep`, uncomment and set the four environment variables at the top and attach the _VirtualBox Guest Additions_ CD image.
-1. `./system-prep`
-
-If the system is a virtual machine, this is a good point to create a snapshot or export it as an appliance.
-
 
 ## Build and Install pScheduler
 
@@ -62,7 +57,10 @@ Other than the installation of finished packages, the build process does not pro
 Once you have a system configured as described above, build and install pScheduler by doing the following:
 
 1. Log in as `root`
-1. `cd ~/pscheduler`
+1. Clone the sources from GitHub using whichever is appropriate:
+  * `git clone https://github.com/perfsonar/pscheduler.git`
+  * `git clone git@github.com:perfsonar/pscheduler.git` 
+1. `cd pscheduler`
 1. `make`
 
 Everything needed for pScheduler will be built and started on installation and subsequent system boots.
