@@ -23,10 +23,10 @@ To begin, you'll need a system with pScheduler installed.  There are several way
 
 These systems are involved in the pScheduler beta test.  Note that these systems are standalone systems running pScheduler, not full perfSONAR nodes.
 
-* `perfsonardev2.internet2.edu` - _Coming Soon_ - This runs the daily build and will be treated as semi-production.
-* `perfsonardev1.internet2.edu` - This is a development system, but it should be available most of the time.  If you experience anything flaky, there's probably development going on.  Use `perfsonardev2.internet2.edu` instead.
+* `perfsonardev1.internet2.edu` - This runs the daily build.
+* `perfsonardev2.internet2.edu` - This is a development system but should be available most of the time.  If you experience anything flaky, there's probably development going on.  Use `perfsonardev1.internet2.edu` instead.
+* `pscheduler-dev.grnoc.iu.edu` - Runs the daily build.
 * `pschedulerhawaii.ps.uhnet.net`
-* `pscheduler-dev.grnoc.iu.edu`
 * `???.pacwave.net` - _Coming Soon_
 
 
