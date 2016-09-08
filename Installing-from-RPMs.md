@@ -10,6 +10,7 @@ Ensure that the system's hostname has a corresponding entry in `/etc/hosts`.
 
 Ensure that the system has access to the Internet, specifically `download.postgresql.org`, `dl.fedoraproject.org` and `software.internet2.edu`.
 
+The system's firewall should be configured to allow the [standard perfSONAR ports](http://www.perfsonar.net/deploy/security-considerations/#Using_perfSONAR_with_Firewalls) plus TCP 10000-10100.
 
 # Install pScheduler
 
