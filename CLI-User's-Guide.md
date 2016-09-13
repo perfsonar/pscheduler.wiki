@@ -12,7 +12,7 @@ Everything in the pScheduler CLI begins by running the `pscheduler` program and 
 
 `% pscheduler` _command_ `[` _arguments_ `]`
 
-A short-form alias, `psc`, is provided and can be used as a substitute.  This will be used throughout the rest of this guide.
+A short-form alias, `psc`, is provided and can be used as a substitute.  This will be used throughout the rest of this guide.  Note that `psc` is an alias; if invoking the CLI in a script, it should be done in its longer form (`pscheduler`).
 
 ## Getting Help
 
