@@ -51,6 +51,7 @@ GET /pscheduler/ HTTP/1.1
 @application.route("/tasks/<uuid>", methods=['GET', 'POST', 'DELETE'])
 @application.route("/tasks/<uuid>/cli", methods=['GET'])
 @application.route("/tasks/<task>/runtimes", methods=['GET'])
+```
 
 # Runs
 ```
