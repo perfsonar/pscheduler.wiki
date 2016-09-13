@@ -98,6 +98,15 @@ Breaking out of the program will have no effect on the task continuing to run.
 **Example:** `psc watch https://ps.example.org/pscheduler/tasks/f1fc3a56-080c-46ec-a777-91c26460a233`
 
 
+## `cancel` - Stop a Repeating Task from Running
+
+**Synopsis:**  `psc cancel` _task-url_
+
+This command cancels any future runs of the task specified by _task-url_, which is the URL provided by the `task` command when a task is submitted.  Any run of the task which is underway will continue to completion.
+
+**Example:** `psc cancel https://ps.example.org/pscheduler/tasks/f1fc3a56-080c-46ec-a777-91c26460a233`
+
+
 ## `result` - Get Run Results
 
 **Synopsis:** `psc result` _run-url_
