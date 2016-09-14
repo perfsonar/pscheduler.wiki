@@ -27,7 +27,7 @@ These systems are involved in the pScheduler beta test.  Note that these systems
 * `perfsonardev2.internet2.edu` - This is a development system but should be available most of the time.  If you experience anything flaky, there's probably development going on.  Use `perfsonardev1.internet2.edu` instead.
 * `pscheduler-dev.grnoc.iu.edu` - Runs the daily build.
 * `pschedulerhawaii.ps.uhnet.net`
-* `???.pacwave.net` - _Coming Soon_
+* `ps-irnc-lax-10g.cenic.net` - Runs the daily build.
 
 
 
