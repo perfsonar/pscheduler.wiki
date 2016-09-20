@@ -2,7 +2,7 @@ This page describes how to download and use the pscheduler-demo Docker container
 
 # Getting Started
 
-You will need a Linux system with access to the Internet and Docker installed.  Installation instructions for docker may be found at https://docs.docker.com/v1.11/engine/installation/linux.  This process has been tested on Docker running under CentOS 7.1.  It should work on any distribution of 64-bit Linux which has a 3.x kernel and is supported by Docker.
+You will need a Linux system with access to the Internet, NTPD and Docker installed. Installation instructions for docker may be found at https://docs.docker.com/v1.11/engine/installation/linux. This process has been tested on Docker running under CentOS 7.1.  It should work on any distribution of 64-bit Linux which has a 3.x kernel and is supported by Docker.
 
 Log into your system as `root`.
 
@@ -13,7 +13,9 @@ Download and prepare the demo script:
 
 # Running the Demo
 
-Execute `./local-demo start`.  This will create three containers called `psc1`, `psc2` and `psc3` and put them on a private, internal network.
+Execute `./local-demo start`. This will create three containers called `psc1`, `psc2` and `psc3` and put them on a private, internal network. 
+
+Check the status of containers with `./local-demo status`.  
 
 Connect to the first container by executing `./local-demo login`.
  * You may connect to the others by specifying their names as an argument (e.g., `./local-demo login psc2`).
