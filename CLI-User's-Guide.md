@@ -120,6 +120,7 @@ With one (_delta_) argument, the schedule between now and some point in the past
 
 With two (_start_ and _end_) arguments, the schedule within a range of times will be shown.  Either argument can be a delta as described above (e.g. `-P2D`) or a ISO 8601 timestamp (e.g., `2016-09-04T12:34:56+0400`).
 
+**Example:** `psc schedule -PT1H PT2H`
 
 ## `result` - Get Run Results
 
