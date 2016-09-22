@@ -107,6 +107,20 @@ This command cancels any future runs of the task specified by _task-url_, which 
 **Example:** `psc cancel https://ps.example.org/pscheduler/tasks/f1fc3a56-080c-46ec-a777-91c26460a233`
 
 
+
+## `schedule` - Query the Schedule
+
+**Synopsis:**  `psc schedule [ --host` _host_ `] [ ` _delta_ ` | ` _start_ _end_ `]`
+
+This command asks pScheduler to fetch scheduled task runs from the past, present or future.
+
+With no arguments, all runs for the next hour will be displayed.
+
+With one (_delta_) argument, the schedule between now and some point in the past or future will be shown.  Deltas are ISO 8601 durations, with `-PT1H` meaning one hour in the past and `P1D` meaning one day in the future.
+
+With two (_start_ and _end_) arguments, the schedule within a range of times will be shown.  Either argument can be a delta as described above (e.g. `-P2D`) or a ISO 8601 timestamp (e.g., `2016-09-04T12:34:56+0400`).
+
+
 ## `result` - Get Run Results
 
 **Synopsis:** `psc result` _run-url_
