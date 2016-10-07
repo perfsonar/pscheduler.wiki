@@ -85,7 +85,25 @@ For example, to measure round-trip time 50 times once per hour:
 
 It is strongly recommended that repeating tasks apply as much slip as is tolerable to allow pScheduler to work around scheduling conflicts.  Larger slip values will will give tasks a better chance of executing.  For example:  `psc task --repeat PT1H --slip PT30M rtt --dest pingme.example.com`
 
-**IMPORTANT NOTE:**  At this writing, there is no way to stop a repeating task.  This is planned for the first release, but in the mean time, please use this feature carefully.
+Repeating tasks can be stopped using the `cancel` command.
+
+### Exporting tasks to JSON
+
+The JSON version of a task specification can be sent to the standard output without scheduling using the `--export` switch:
+
+`psc task --export throughput --dest wherever --udp --ip-version 6 > mytask.json`
+
+**NOTE:**  Tasks are not validated until submitted for scheduling, so it is possible to export invalid tasks.
+
+### Importing tasks from JSON
+
+A JSON file that was previously exported or generated elsewhere can be imported using the `--import` switch:
+
+`psc task --import mytask.json throughput`
+
+Test parameters may be changed on the fly by adding them to the command line after the test type:
+
+`psc task --import mytask.json throughput --dest somewhere.else`
 
 ## `watch` - Monitor Runs of a Task
 
