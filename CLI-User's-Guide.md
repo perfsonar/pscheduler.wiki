@@ -78,7 +78,7 @@ Any pScheduler task can be configured to run repeatedly by adding options to the
 * `--repeat` _duration_ - Repeat runs at intervals of _duration_.
 * `--max-runs` _n_ - Allow the task to run up to _n_ times.
 * `--until` _timestamp_ - Repeat runs of the task until _timestamp_.
-* `--slip` _duration_ - Allow the start of each run to be as much as _duration_ later than their ideal scheduled time.  If the environment variable `PSCHEDULER_SLIP` is present, its value will be used as a default.  (Note that the slip value also applies to non-repeating tasks.)
+* `--slip` _duration_ - Allow the start of each run to be as much as _duration_ later than their ideal scheduled time.  If the environment variable `PSCHEDULER_SLIP` is present, its value will be used as a default, and.  Failing that, the default will be `PT5M`.  (Note that the slip value also applies to non-repeating tasks.)
 
 For example, to measure round-trip time 50 times once per hour:
 `psc task --repeat PT1H --max-runs 50 rtt --dest pingme.example.com`
