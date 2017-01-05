@@ -2,7 +2,9 @@
 
 Development and test are supported on Red Hat Enterprise Linux and CentOS versions 6._x_ and 7._x_.  Note that for third-party tools maintained by Internet2, packages are not yet available for 7._x_.
 
-**Note:**  This procedure is intended to produce a standalone development environment for pScheduler and should not be done on an existing perfSONAR system.
+**NOTE:**  This procedure is intended to produce a standalone development environment for pScheduler and should not be done on an existing perfSONAR system.
+
+**NOTE:** This procedure includes instructions for making use of special features available in VirtualBox.  If you are not using VirtualBox, these steps can be skipped.
 
 
 # System Reqirements
@@ -14,6 +16,18 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 
 
 # Building a Development/Test System
+
+## Preparing a VirtualBox VM
+
+Before creating a VM, collect the following information, which will be substituted in commands shown during the installation process:
+
+ * `VM-NAME` - The name of your VirtualBox guest (e.g., `pscdev`)
+ * `USER-NAME` - The name of your user account on the host (e.g., `bob`)
+ * `HOME-DIRECTORY` - The path to your home directory on the host (e.g., `/home/bob` or `$HOME` in most cases)
+
+1.  Create the VM
+1.  If you plan to make your home directory on the host available on the guest:
+  * `VBoxManage sharedfolder add VM-NAME -name USER-NAME -hostpath HOME-DIRECTORY`
 
 ## Install the Operating System
 
@@ -29,24 +43,23 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 1. On CentOS 6, `yum -y install openssh-clients`
 1. `yum -y upgrade`
 1. `poweroff`
+1. For VirtualBox guests on Linux or OS X where you wish to have your account and home directory available:
+  * On the host, attach the _VirtualBox Guest Additions_ CD image using one of the following commands:
+    * **Linux:** `VBoxManage storageattach VM-NAME --storagectl "IDE" --port 1 --device 0 --type dvddrive --medium /usr/share/virtualbox/VBoxGuestAdditions.iso`
+    * **OS X:**  `VBoxManage storageattach VM-NAME --storagectl "IDE" --port 1 --device 0 --type dvddrive --medium /Applications/VirtualBox.app/Contents/MacOS/VBoxGuestAdditions.iso`
+  * On the host, enable creation of symbolic links in the shared folder:
+    * `VBoxManage setextradata VM-NAME VBoxInternal2/SharedFoldersEnableSymlinksCreate/USER-NAME 1`
 
 ## Get the pScheduler Sources and Prepare the System
 
 1. Boot the system.
 1. SSH into the machine as `root`.
 1. `curl -s -O https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/system-prep`
-1. If the system is a virtual machine hosted on VirtualBox on Linux or OS X and you wish to have your account and home directory available, configure the guest with a shared folder for your home directory and named to match your login (e.g., `/home/bob` as `bob`).  Then edit `system-prep`, uncomment and set the four environment variables at the top and attach the _VirtualBox Guest Additions_ CD image.
+1. For VirtualBox guests on Linux or OS X where you wish to have your account and home directory available:
+  * Edit `system-prep` and uncomment and configure the four environment variables at the top.
 1. `sh ./system-prep`
 
 If the system is a virtual machine, this is a good point to create a snapshot or export it as an appliance.
-
-If the system is a VirtualBox VM and you intend to use a shared folder for development, the VM must have the ability to create symbolic links on those filesystems.  This requires at least VirtualBox verion 5.0.5 and can be enabled by executing executing the following command on the host while the guest is shut down:
-
-```
-VBoxManage setextradata VM-NAME \
-    VBoxInternal2/SharedFoldersEnableSymlinksCreate/SHARE-NAME 1
-```
-Where `VM-NAME` is the name of the VM and `SHARE-NAME` is the name of the share
 
 ## Build and Install pScheduler
 
