@@ -13,11 +13,15 @@ This page serves as a registry for all names used by pScheduler plugins in produ
 * Names should begin with a lowercase letter, except in the case where the name refers to a specific product whose name begins with a digit.
 * Names for test plugins must refer to what is being measured and not the tool that carries out the measurement.  (E.g., a test measuring the amount of time it takes for packets to propagate a network path would be named `latency` and not `owamp`.)
 * Names must be accompanied by the identity of and contact information for the maintainer.
+* Names must be reviewed by the perfSONAR development team before inclusion.
 
 
 # Registrations
 
 Names without a maintainer and contact information are registered by the [perfSONAR Development Team](http://www.perfsonar.net), which can be reached at <perfsonar-developer@internet2.edu>.
+
+Some registrations may be placeholders for future projects.
+
 
 | Name | Plugin Type | Maintainer | Contact |
 |------|:-----------:|------------|---------|
