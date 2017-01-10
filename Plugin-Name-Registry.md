@@ -1,0 +1,61 @@
+This page serves as a registry for all names used by pScheduler plugins in production code.  The registry's purpose is to ensure that their meanings are consistent globally (e.g., that a `latency` test has the same semantics everywhere).
+
+# Naming Guidelines
+
+**NOTE:** The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _should not_, _recommended_, _may_ and _optional_ in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+
+* Names must consist of lowercase letters, digits and hyphens.
+* Names must be unique within a plugin type.
+* Names must not collide between the following plugin types:
+  * Test and Tool
+* Names must not begin with a hyphen.
+* Names must not begin with `x-`.  This prefix is reserved for experimental plugins and is not guaranteed to be globally-unique.
+* Names should begin with a lowercase letter, except in the case where the name refers to a specific product whose name begins with a digit.
+* Names for test plugins must refer to what is being measured and not the tool that carries out the measurement.  (E.g., a test measuring the amount of time it takes for packets to propagate a network path would be named `latency` and not `owamp`.)
+* Names must be accompanied by the identity of and contact information for the maintainer.
+
+
+# Registrations
+
+Names without a maintainer and contact information are registered by the [perfSONAR Development Team](http://www.perfsonar.net), which can be reached at <perfsonar-developer@internet2.edu>.
+
+| Name | Plugin Type | Maintainer | Contact |
+|------|:-----------:|------------|---------|
+| `bitbucket` | Archiver | | |
+| `bwctliperf2` | Tool | | |
+| `bwctliperf3` | Tool | | |
+| `bwctlping` | Tool | | |
+| `bwctltracepath` | Tool | | |
+| `bwctltraceroute` | Tool | | |
+| `esmond` | Archiver | | |
+| `failer` | Archiver | | |
+| `http` | Archiver | | |
+| `idle` | Test | | |
+| `idlebgm` | Test | | |
+| `idleex` | Test | | |
+| `iperf2` | Tool | | |
+| `iperf3` | Tool | | |
+| `latency` | Test | | |
+| `latencybg` | Test | | |
+| `nuttcp` | Tool | | |
+| `owping` | Tool | | |
+| `paris-traceroute` | Tool | | |
+| `ping` | Tool | | |
+| `powstream` | Tool | | |
+| `pundit` | Archiver | [PuNDIT Project](http://pundit.gatech.edu) | [Shawn McKee](mailto:smckee@umich.edu) |
+| `rabbitmq` | Archiver | | |
+| `rtt` | Test | | |
+| `simplestream` | Test | | |
+| `simplestreamer` | Tool | | |
+| `sleep` | Tool | | |
+| `sleepbgm` | Tool | | |
+| `snooze` | Tool | | |
+| `syslog` | Archiver | | |
+| `throughput` | Test | | |
+| `trace` | Test | | |
+| `tracepath` | Tool | | |
+| `traceroute` | Tool | | |
+
+
+
+
