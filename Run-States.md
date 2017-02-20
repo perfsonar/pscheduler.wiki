@@ -1,0 +1,29 @@
+## Normal States
+
+**Pending** - The run has been scheduled but its time is still in the future.
+
+**On Deck** - pScheduler has made last-minute preparations for the run and is waiting for its scheduled time to arrive.  (This term has its origins in [American Baseball](https://en.wikipedia.org/wiki/On-deck).)
+
+**Running** - The run is being performed.
+
+**Finished** - The run has completed successfully.
+
+## Errors
+
+**Failed** - The run completed, but one or more of the participants experienced a failure and did not produce a result.
+
+**Overdue** - The run started, but one or more of the participants did not provide a result in the expected time.
+
+**Missed** - The run never started or completed.
+
+**Non-Starter** - The run was due to be scheduled 
+
+**Canceled** - The run was part of a task that was canceled using the `pscheduler cancel` command or via the API.
+
+## Unused States
+
+These states are placeholders for future features and will not appear in runs conducted by the current version of pScheduler:
+
+**Cleanup** - pScheduler is performing post-meaurement cleanup.
+
+**Preempted** - The run was preempted by another with higher priority.
