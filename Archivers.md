@@ -127,21 +127,21 @@ The `esmond` archiver submits measurement results to the [esmond](http://softwar
 
 `url` - Required. The URL for the esmond server which will collect the result.
 
-`_auth-token` - Optional. The authorization token to be used when submitting the result.  Note that the `_` prefix indicates that this value is considered a secret and will not be supplied if the task specification is retrieved from pScheduler via its REST API.If not specified, than IP authentication is assumed. 
+`_auth-token` - Optional. The authorization token to be used when submitting the result.  Note that the `_` prefix indicates that this value is considered a secret and will not be supplied if the task specification is retrieved from pScheduler via its REST API.  If not specified, IP authentication is assumed. 
 
 `measurement-agent` - Optional. The name of the pScheduler host that produced the result. If not specified, defaults to the endpoint pscheduler deemed the lead.
 
-`retry-policy` - Optional. Describes how to retry failed attempts to submit the measurement to esmond before giving up. Default behavior is to try once and then give-up.
+`retry-policy` - Optional. Describes how to retry failed attempts to submit the measurement to esmond before giving up.  The default behavior is to try once and then give up.
 
-`data-formatting-policy` - Optional. Indicates how you want the record stored. Valid values are:
+`data-formatting-policy` - Optional.  Indicates how the record should be stored.  Valid values are:
   * `prefer-mapped` - This is the default. It means that if test is type `throughput`, `latency`, `trace` and `rtt` than store using the traditional metadata and event types. If it does not recognize the result it will store as a `pscheduler-raw` record.
-  * `mapped-and-raw` - Store both a mapped type and a raw record. Will not store either if not a recognized type that can be mapped.
+  * `mapped-and-raw` - Store both a mapped type and a raw record.  Will not store either if not a recognized type that can be mapped.
   * `mapped-only` - Only store a mapped type and do not store anything if it is not a known type
   * `raw-only` - Only store a `pscheduler-raw` record regardless of test type. 
 
-`summaries` - Optional. A list of objects containing an `event-type`, `summary-type` and `summary-window`. If not specified, defaults to a standard set of summaries used by perfSONAR. See the [esmond documentation](http://software.es.net/esmond/perfsonar_client_rest.html#base-data-vs-summaries) for more details on summaries.
+`summaries` - Optional.  A list of objects containing an `event-type`, `summary-type` and `summary-window`.  If not specified, defaults to a standard set of summaries used by perfSONAR.  See the [esmond documentation](http://software.es.net/esmond/perfsonar_client_rest.html#base-data-vs-summaries) for more details on summaries.
 
-`verify-ssl` - Optional. Defaults to False. If enabled will check SSL certificate of esmond server against list of known certificate authorities (CAs). See the [requests documentation](http://docs.python-requests.org/en/v1.0.0/user/advanced/#ssl-cert-verification) for more details on environment variables and other options for specifying path to CA store.
+`verify-ssl` - Optional.  Defaults to `false`. If enabled, check SSL certificate of esmond server against list of known certificate authorities (CAs).  See the [requests documentation](http://docs.python-requests.org/en/v1.0.0/user/advanced/#ssl-cert-verification) for more details on environment variables and other options for specifying path to CA store.
 
 ### Example
 ```
@@ -155,9 +155,8 @@ The `esmond` archiver submits measurement results to the [esmond](http://softwar
             { "attempts": 1,  "wait": "PT60S"   },
             { "attempts": 1,  "wait": "PT300S"  },
             { "attempts": 11, "wait": "PT3600S" }
-        ],
-
-    },
+        ]
+    }
 }
 ```
 
