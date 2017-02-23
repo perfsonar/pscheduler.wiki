@@ -101,11 +101,13 @@ Archive specifications can be added to a JSON task specification as an array of 
 
 # Archivers
 
-The archivers listed below are supplied as part of the standard distribution of pScheduler:
+The archivers listed below are supplied as part of the standard distribution of pScheduler.
+
+Note that all items listed in _Archiver Data_ are required unless otherwise noted.
 
 ## `bitbucket`
 
-The `bitbucket` archiver sends measurement results to the [bit bucket](http://catb.org/jargon/html/B/bit-bucket.html) (i.e., it does nothing with them).
+The `bitbucket` archiver sends measurement results to the [bit bucket](http://catb.org/jargon/html/B/bit-bucket.html) (i.e., it does nothing with them).  This archiver was developed for testing pScheduler and serves no useful function in a production setting.
 
 ### Archiver Data
 
@@ -119,13 +121,15 @@ This archiver uses no archiver-specific data.
 }
 ```
 
+
+
 ## `esmond`
 
 The `esmond` archiver submits measurement results to the [esmond](http://software.es.net/esmond/) time series database using specialized translations of results for `throughput`, `latency`, `trace` and `rtt` tests into a format used by earlier versions of perfSONAR. If it does not recognize a test it will store the raw JSON of the pscheduler result in the `pscheduler-raw` event type. 
 
 ### Archiver Data
 
-`url` - Required. The URL for the esmond server which will collect the result.
+`url` - The URL for the esmond server which will collect the result.
 
 `_auth-token` - Optional. The authorization token to be used when submitting the result.  Note that the `_` prefix indicates that this value is considered a secret and will not be supplied if the task specification is retrieved from pScheduler via its REST API.  If not specified, IP authentication is assumed. 
 
@@ -161,9 +165,28 @@ The `esmond` archiver submits measurement results to the [esmond](http://softwar
 ```
 
 
+
 ## `failer`
 
-TODO:  Write this.
+The `failer` archiver provides the same archiving function as `bitbucket` but introduces failure and retries a random fraction of the time.  This archiver was developed for testing pScheduler and serves no useful function in a production setting.
+
+### Archiver Data
+
+`fail` - The fraction of the time that archive attempts will fail, in the range `[0.0,1.0]`.
+
+`retry` - The fraction of the time that archive attempts will be retried after a failure, in the range `[0.0,1.0]`.
+
+### Example
+```
+{
+    "archiver": "failer",
+    "data": {
+        "fail": 0.5,
+        "retry": 0.75
+    }
+}
+
+```
 
 
 ## `rabbitmq` - xx
@@ -173,4 +196,26 @@ TODO:  Write this.
 
 ## `syslog`
 
-TODO:  Write this.
+The `syslog` archiver sends the raw JSON result to the system log.
+
+Note that because most syslog implementations cannot handle arbitrarily-long log messages, this archiver should not be relied upon for anything other than debugging.
+
+### Archiver Data
+
+`ident` - Optional.  The identification string to be used when submitting the log message.
+
+`facility` - Optional.  The syslog facility to be used when the log entry is submitted.  Valid valies are `kern`, `user`, `mail`, `daemon`, `auth`, `lpr`, `news`, `uucp`, `cron`, `syslog`, `local0`, `local1`, `local2`, `local3`, `local4`, `local5`, `local6` and `local7`.
+
+`priority` - Optional.  The syslog priority to be used when the log entry is submitted.  Valid values are `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info` and `debug`.
+
+### Example
+```
+{
+    "archiver": "syslog",
+    "data": {
+        "ident", "mytests",
+        "facility", "local3",
+        "priority", "warning",
+    }
+}
+```
