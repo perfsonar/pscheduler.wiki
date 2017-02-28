@@ -13,6 +13,6 @@ sh ./build-container
 
 This will build the container from the current stable repository.
 
-To build an alternate container, use `--build BUILD-NAME`, where `BUILD-NAME` is one of `stable`, `staging` or `nightly`.
+To build an alternate container, use `--build BUILD-NAME`, where `BUILD-NAME` is one of `stable` (the default), `staging` or `nightly`.
 
-To not push the container to DockerHub, add the `--no-push` switch.
+To refrain from pushing the container to DockerHub, add the `--no-push` switch.
