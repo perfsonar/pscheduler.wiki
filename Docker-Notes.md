@@ -10,3 +10,9 @@ Do this in a temporary directory.
 curl -s -O https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/docker/build-container
 sh ./build-container
 ```
+
+This will build the container from the current stable repository.
+
+To build an alternate container, use `--build BUILD-NAME`, where `BUILD-NAME` is one of `stable`, `staging` or `nightly`.
+
+To not push the container to DockerHub, add the `--no-push` switch.
