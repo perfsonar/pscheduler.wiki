@@ -8,6 +8,8 @@ Addresses used for binding are specified as one of the following:
  * Resolvable host name (e.g., `localhost`)
  * Fully-qualified domain name (e.g., `myhost.example.com`)
 
+A diagram used to describe the binding operations before the feature was developed may be found [here](https://github.com/perfsonar/pscheduler/files/807310/Binding.Options.pdf).
+
 ## Binding With the Command-Line Interface
 
 ### Request Origination
