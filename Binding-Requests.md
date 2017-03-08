@@ -1,5 +1,3 @@
-**NOTE:**  This page describes a feature which is in development.
-
 Some pScheduler use cases require that the negotiations between hosts to arrange a measurement require that the connections involved originate on specific interfaces rather than the one that might be the network stack's default choice.  The process of making that happen is called _binding_.
 
 Addresses used for binding are specified as one of the following:
