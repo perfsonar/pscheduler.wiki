@@ -21,3 +21,6 @@
 
  * [Pandoc](http://pandoc.org/index.html)
 
+## VirtualBox
+
+ * [Creating VMs from the Command Line](https://www.perkin.org.uk/posts/create-virtualbox-vm-from-the-command-line.html)
