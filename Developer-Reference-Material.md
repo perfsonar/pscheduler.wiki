@@ -15,6 +15,7 @@
  * [Psycopg2](http://initd.org/psycopg/docs/)  (Python bindings)
  * [Understanding operations in query plans](http://use-the-index-luke.com/sql/explain-plan/postgresql/operations)
  * [Logging slow queries](http://www.heatware.net/databases/how-to-find-log-slow-queries-postgresql)
+ * [Querying Disk Usage](https://wiki.postgresql.org/wiki/Disk_Usage)
 
 ## Text Processing
 
