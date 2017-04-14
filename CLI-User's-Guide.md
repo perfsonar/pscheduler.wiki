@@ -1,6 +1,6 @@
 # Introduction
 
-This page introduces bsic usage of the pScheduler command-line interface.
+This page introduces basic usage of the pScheduler command-line interface.
 
 You may wish to familiarize yourself with the [[nomenclature|Nomenclature]] and [[data types|Data Types]] before proceeding.
 
