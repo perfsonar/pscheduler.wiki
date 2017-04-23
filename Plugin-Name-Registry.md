@@ -23,7 +23,7 @@ Names without a maintainer and contact information are registered by the [perfSO
 Some registrations may be placeholders for future projects.
 
 
-| Name | Plugin Type | Maintainer | Contact |
+| Name | Plugin Class | Maintainer | Contact |
 |------|:-----------:|------------|---------|
 | `bitbucket` | Archiver | | |
 | `bwctliperf2` | Tool | | |
