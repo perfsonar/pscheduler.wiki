@@ -31,6 +31,9 @@ Some registrations may be placeholders for future projects.
 | `bwctlping` | Tool | | |
 | `bwctltracepath` | Tool | | |
 | `bwctltraceroute` | Tool | | |
+| `clock` | Test | | |
+| `dns` | Test | | |
+| `dnspy` | Tool | | |
 | `esmond` | Archiver | | |
 | `failer` | Archiver | | |
 | `http` | Archiver | | |
@@ -46,6 +49,7 @@ Some registrations may be placeholders for future projects.
 | `paris-traceroute` | Tool | | |
 | `ping` | Tool | | |
 | `powstream` | Tool | | |
+| `psclock` | Tool | | |
 | `pundit` | Archiver | [PuNDIT Project](http://pundit.gatech.edu) | [Shawn McKee](mailto:smckee@umich.edu) |
 | `rabbitmq` | Archiver | | |
 | `rtt` | Test | | |
