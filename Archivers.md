@@ -153,7 +153,7 @@ The `esmond` archiver submits measurement results to the [esmond](http://softwar
     "archiver": "esmond",
     "data": {
         "measurement-agent": "ps.example.net",
-        "url": "http://ma.example.net/esmond/perfsonar/archive/"
+        "url": "http://ma.example.net/esmond/perfsonar/archive/",
         "_auth-token": "35dfc21ebf95a6deadbeef83f1e052fbadcafe57",
         "retry-policy": [
             { "attempts": 1,  "wait": "PT60S"   },
