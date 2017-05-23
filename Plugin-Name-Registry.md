@@ -50,7 +50,7 @@ Some registrations may be placeholders for future projects.
 | `ping` | Tool | | |
 | `powstream` | Tool | | |
 | `psclock` | Tool | | |
-| `pundit` | Archiver | [PuNDIT Project](http://pundit.gatech.edu) | [Shawn McKee](mailto:smckee@umich.edu) |
+| `pundit` | Archiver | [PuNDIT Project](http://pundit.gatech.edu) | [PuNDIT Project](mailto:pundit@gatech.edu) |
 | `rabbitmq` | Archiver | | |
 | `rtt` | Test | | |
 | `simplestream` | Test | | |
