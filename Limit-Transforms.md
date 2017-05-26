@@ -16,8 +16,7 @@ The transformation is accomplished by adding a `transform` section to the identi
         "transform": {
             "script": "...JQ Script...",
             "raw-output": true
-        },
-
+        }
     }
 }
 ```
