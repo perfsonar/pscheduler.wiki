@@ -36,7 +36,7 @@ If `raw-output` is present and `true`, the output will be treated as plain text 
     "data": {
         "source": "https://ip-ranges.amazonaws.com/ip-ranges.json",
         "transform": {
-            "script": '.prefixes[].ip_prefix, .ipv6_prefixes[].ipv6_prefix',
+            "script": ".prefixes[].ip_prefix, .ipv6_prefixes[].ipv6_prefix",
             "raw-output": true
         },
         "update": "P1D",
