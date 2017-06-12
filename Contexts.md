@@ -76,7 +76,7 @@ If the argument given to the `--context` switch begins with `@`, the remainder o
     ]
 ]
 
-% pscheduler task --archive @/home/fred/context-ou812.json trace --dest 198.51.100.86
+% pscheduler task --context @/home/fred/context-ou812.json trace --dest 198.51.100.86
 ```
 
 
