@@ -16,7 +16,7 @@
 
 **Missed** - The run never started or completed.
 
-**Non-Starter** - The run was due to be scheduled 
+**Non-Starter** - The run was due to be scheduled but was not because of limit constraints or one of the participants being unable to schedule it.
 
 **Canceled** - The run was part of a task that was canceled using the `pscheduler cancel` command or via the API.
 
