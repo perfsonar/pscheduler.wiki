@@ -58,3 +58,7 @@ If directed to the system logs, these files contain relevant information:
 
 `Unable to convert test spec: ...` - One of the participants encountered an error when attempting to use a test plugin to decode a test specification.  Depending on the message that follows, this may indicate an internal error or a system problem.
 
+`Unable to post task: Invalid task specification: Schema version x is not supported (highest is y)` - One or more of the participants is running older software that does not support something requested by a task.
+
+
+
