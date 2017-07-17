@@ -31,6 +31,8 @@ Some registrations may be placeholders for future projects.
 | `bwctlping` | Tool | | |
 | `bwctltracepath` | Tool | | |
 | `bwctltraceroute` | Tool | | |
+| `changefail` | Context | | |
+| `changenothing` | Context | | |
 | `clock` | Test | | |
 | `dns` | Test | | |
 | `dnspy` | Tool | | |
