@@ -85,7 +85,7 @@ If the argument given to the `--context` switch begins with `@`, the remainder o
 
 The context changers listed below are supplied as part of the standard distribution of pScheduler.
 
-## `linux-network-namespace`
+## `linux-nns`
 
 This context changer switches to a different Linux network namespace.
 
@@ -98,10 +98,53 @@ This context changer switches to a different Linux network namespace.
 [
     [
         {
-            "context": "linux-network-namespace",
+            "context": "linux-nns",
             "data": {
                 "namespace": "ou812"
+            }
         }
     ]
 ]
 ```
+
+
+## ``changenothing``
+
+This context changer makes no changes to the execution context and is intended for development and testing only.
+
+### Context Changer Data
+
+This context changer has no data.
+
+### Example
+```
+[
+    [
+        {
+            "context": "changenothing",
+            "data": { }
+        }
+    ]
+]
+```
+
+## ``changefail``
+
+This context changer induces a falure and is intended for development and testing only.
+
+### Context Changer Data
+
+This context changer has no data.
+
+### Example
+```
+[
+    [
+        {
+            "context": "changefail",
+            "data": { }
+        }
+    ]
+]
+```
+
