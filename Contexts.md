@@ -6,13 +6,14 @@
 
 pScheduler supports a construct called a _context_ which allows certain user-specified changes to the execution context prior to execution of that tool running a test.  One example of such changes (and the only one implemented at this time) is the selection of a non-root network namespace on a Linux system to allow alternate routing.
 
-This feature has limitations that must be understood, particularly when using it to change the behavior of the system's network stack:
+This feature has limitations/requirements that must be understood, particularly when using it to change the behavior of the system's network stack:
 
- * All pScheduler-to-pScheduler communication runs in the same network context as the rest of pScheduler.  The node specifiers built into tests (e.g., `source-node`, `dest-node` or `host-node`) must be used to specify where pScheduler should connect.  pScheduler will not successfully divine and connect to the participating nodes otherwise.
- * DNS may be affected when the context changes.
+ 1.  All pScheduler-to-pScheduler communication runs in the same network context as the rest of pScheduler.
+ 2. The node specifiers built into tests (e.g., `source-node`, `dest-node` or `host-node`) must be used to specify where pScheduler should connect.  pScheduler will not successfully divine and connect to the participating nodes otherwise.
+ 3. DNS may be affected when the context changes.
 (#IG# DNS communication should be considered as management /test coordination/ traffic and as such is attempted only through the pscheduler defined interfaces #IG#)
- * Context changes are applied _only_ to the the tool used to run the test.
- * Archiving is done in the same context as the rest of pScheduler. (#IG# same considerations as with DNS communication #IG#)
+ 4. Context changes are applied _only_ to the the tool used to run the test.
+ 5. Archiving is done in the same context as the rest of pScheduler. (#IG# same considerations as with DNS communication #IG#)
 
 
 # Basic JSON Syntax
