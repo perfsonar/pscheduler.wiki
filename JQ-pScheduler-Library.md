@@ -24,11 +24,11 @@ An integer (e.g., `896400`).
 
 ## `as_integer(value)`
 
-Converts a 
+Converts a number or string containing a number and a [SI whole-unit prefix] https://www.nist.gov/pml/weights-and-measures/prefixes) to an integer value.
 
 ### Parameters
 
-`value` - A string containing an ISO 8601 duration (e.g., `P1W3DT9H`).
+`value` - A string containing the value to be converted (e.g., `500k`, `16Mi` or `22030`).
 
 ### Return Value
 
