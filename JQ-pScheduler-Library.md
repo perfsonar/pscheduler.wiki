@@ -17,7 +17,39 @@ An integer (e.g., `896400`).
 
 ### Example
 
-`import "pscheduler/iso8601" as iso; duration_as_seconds("PT1H2M3S")`  -> `3723`
+`import "pscheduler/iso8601" as iso; iso::duration_as_seconds("PT1H2M3S")`  -> `3723`
+
+
+## `timestamp_parsed(timestamp)`
+
+Parses an ISO8601 timestamp into its component parts.
+
+### Parameters
+
+`timestamp` - A string containing a valid ISO 8601 timestamp.
+
+### Return Value
+
+A JSON object containing the following pairs:
+
+ * `year`, `month`, `day` - The date.
+ * `hour`, `minute`, `second` - If provided, the time of day.
+ * `offset_hr`, `offset_min` - If provided, the offset from UTC represented by the time in hours and minutes.
+
+### Example
+```
+import "pscheduler/iso8601" as iso; iso::timestamp_parsed("2017-05-04T02:15:18-04:00")
+  -> {
+         "year": "2017",
+         "month": "05",
+         "day": "04",
+         "hour": "02",
+         "minute": "15",
+         "second": "18",
+         "offset_hr": "-04",
+         "offset_min": "00"
+    }
+```
 
 
 # `si` - Conversion of numbers in SI units
