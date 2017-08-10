@@ -1,4 +1,4 @@
-**NOTE:  This page describes a feature which has not been released.**
+**NOTE:  This page describes a feature which will be released with perfSONAR 4.0.2.**
 
 ## Introduction
 
