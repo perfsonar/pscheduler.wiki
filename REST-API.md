@@ -230,6 +230,7 @@ GET /tests/throughput/participants?spec=%7B%20%22dest%22%3A%20%22ps.example.edu%
 # Tasks
 ```
 @application.route("/tasks", methods=['GET', 'POST'])
+   ^^ NOTE:  Fields involving HREFs cannot be searched using the `json` argument.
 @application.route("/tasks/<uuid>", methods=['GET', 'POST', 'DELETE'])
 @application.route("/tasks/<uuid>/cli", methods=['GET'])
 @application.route("/tasks/<task>/runtimes", methods=['GET'])
