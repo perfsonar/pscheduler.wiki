@@ -39,7 +39,7 @@ Each sub-array contains zero or more objects, each containing these items:
 For example (commentary is not part of the specification):
 ```
 {
-    "context": "linux-network-namespace",     Context changer
+    "context": "linuxnns",     Context changer
     "data": {
         "namespace": "281-apple"              Context-changer-specific data
     }
@@ -58,7 +58,7 @@ pScheduler can be directed to change contexts by using the `--context` switch fo
 The context specification may be added directly to the command line as a string literal containing its JSON (line breaks for clarity):
 ```
 % pscheduler task
-      --context '[ [ { "context": "linux-network-namespace", "data": { "namespace": "ou812" } } ] ]'
+      --context '[ [ { "context": "linuxnns", "data": { "namespace": "ou812" } } ] ]'
       trace --dest 198.51.100.86
 ```
 
@@ -71,7 +71,7 @@ If the argument given to the `--context` switch begins with `@`, the remainder o
 [
     [
         {
-            "context": "linux-network-namespace",
+            "context": "linuxnns",
             "data": {
                 "namespace": "ou812"
         }
@@ -86,7 +86,7 @@ If the argument given to the `--context` switch begins with `@`, the remainder o
 
 The context changers listed below are supplied as part of the standard distribution of pScheduler.
 
-## `linux-nns`
+## `linuxnns`
 
 This context changer switches to a different Linux network namespace.
 
@@ -99,7 +99,7 @@ This context changer switches to a different Linux network namespace.
 [
     [
         {
-            "context": "linux-nns",
+            "context": "linuxnns",
             "data": {
                 "namespace": "ou812"
             }
