@@ -18,30 +18,33 @@ This feature has limitations/requirements that must be understood, particularly 
 
 # Basic JSON Syntax
 
-Changing contexts is accomplished by providing a _context specification_ as a pair in the test specification.  The context specification is an array containing one sub-array per participant in the test:
+Changing contexts is accomplished by providing a _context specification_ as a pair named `context` in the test specification.  The context specification is an array containing one or more sub-arrays, one for each participant in the test:
 ```
 {
-    "context": [
+    "schema": 1,
+    "contexts": [
         [ ... Contexts for Participant 0 ... ],
-        [ ... Contexts for Participant 1 ... ]
+        [ ... Contexts for Participant 1 ... ],
+        ...
+        [ ... Contexts for Participant n ... ]
     ]
 }
 ```
 
-If no `context` is provided, there will be no context changes.  If one of the participants is not to change contexts, there still must be an empty array as a placeholder.
+If no `context` is provided, there will be no context changes.  If one of the participants is not to change contexts, an empty sub-array must be present as a placeholder.
 
 Each sub-array contains zero or more objects, each containing these items:
 
 `context` - The name of the context changer to use.  (See list below.)
 
-`data` - A JSON object containing context-specific data to be used in .
+`data` - A JSON object containing context-changer-specific data to be used in determining the context change's behavior.
 
-For example (commentary is not part of the specification):
+For example:
 ```
 {
-    "context": "linuxnns",     Context changer
+    "context": "linuxnns",
     "data": {
-        "namespace": "281-apple"              Context-changer-specific data
+        "namespace": "281-apple"
     }
 }
 ```
@@ -58,7 +61,7 @@ pScheduler can be directed to change contexts by using the `--context` switch fo
 The context specification may be added directly to the command line as a string literal containing its JSON (line breaks for clarity):
 ```
 % pscheduler task
-      --context '[ [ { "context": "linuxnns", "data": { "namespace": "ou812" } } ] ]'
+      --context '{ "schema": 1, "contexts": [ [ { "context": "linuxnns", "data": { "namespace": "ou812" } } ] ] }'
       trace --dest 198.51.100.86
 ```
 
@@ -68,15 +71,20 @@ If the argument given to the `--context` switch begins with `@`, the remainder o
 
 ```
 % cat /home/fred/context-ou812.json
-[
-    [
-        {
-            "context": "linuxnns",
-            "data": {
-                "namespace": "ou812"
-        }
+{
+    "schema": 1,
+    "contexts": [
+        [
+            {
+                "context": "linuxnns",
+                "data": {
+                    "namespace": "ou812"
+                }
+            }
+        ]
     ]
-]
+}
+
 
 % pscheduler task --context @/home/fred/context-ou812.json trace --dest 198.51.100.86
 ```
@@ -96,16 +104,12 @@ This context changer switches to a different Linux network namespace.
 
 ### Example
 ```
-[
-    [
-        {
-            "context": "linuxnns",
-            "data": {
-                "namespace": "ou812"
-            }
-        }
-    ]
-]
+{
+    "context": "linuxnns",
+    "data": {
+        "namespace": "ou812"
+    }
+}
 ```
 
 
@@ -119,14 +123,11 @@ This context changer has no data.
 
 ### Example
 ```
-[
-    [
-        {
-            "context": "changenothing",
-            "data": { }
-        }
-    ]
-]
+{
+    "context": "changenothing",
+    "data": { }
+}
+
 ```
 
 ## ``changefail``
@@ -139,13 +140,9 @@ This context changer has no data.
 
 ### Example
 ```
-[
-    [
-        {
-            "context": "changefail",
-            "data": { }
-        }
-    ]
-]
+{
+    "context": "changefail",
+    "data": { }
+}
 ```
 
