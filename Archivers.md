@@ -199,8 +199,6 @@ The `rabbitmq` archiver sends raw JSON results to [RabbitMQ](https://www.rabbitm
 
 `routing-key` - Optional.  The routing key to be used when queueing the message.
 
-`template` - Optional.  An JSON object containing data to be submitted to the queue.  Any pair whose value is a string that exactly matches `__RESULT__` will have the value replaced with the full JSON provided to the archiver by pScheduler.  Note that the `_` prefix in the name of this item indicates that this value is considered a secret and will not be supplied if the task specification is retrieved from pScheduler via its REST API.  If not specified, IP authentication is assumed. 
-
 `retry-policy` - Optional. Describes how to retry failed attempts to submit the measurement to esmond before giving up.  The default behavior is to try once and then give up.
 
 
