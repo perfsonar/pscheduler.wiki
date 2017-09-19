@@ -272,7 +272,7 @@ As part of an archive specification, pScheduler may be instructed to pre-process
 
 The `script` is a string containing a valid script for the [jq JSON processor](https://stedolan.github.io/jq) version 1.5.  The value returned by the script should be JSON or plain text (see `raw-output`, below).
 
-If the script returns a JSON value of `null`, pScheduler will discard the result and not pass it to the plug-in.  Because the transformation happens within pScheduler before any plugin code is invoked, this mechanism is a very efficient way to filter results and is preferred over writing custom plugins.
+If the script returns a JSON value of `null`, pScheduler will discard the result and not pass it to the plugin.  Because the transformation happens within pScheduler before any plugin code is invoked, this mechanism is a very efficient way to filter results and is preferred over writing custom plugins.
 
 If `raw-output` is present and `true`, the output will be treated as plain text instead of JSON.
 
