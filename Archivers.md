@@ -39,7 +39,7 @@ The archive specification may be added directly to the command line as a string 
 
 ### Indirectly, From a File
 
-If the argument given to the `--archive` switch begins with `@`, the remainder of the argument will be treated as the path to a JSON file containing an archive specification which will be opened, read and treated as if it had been typed in by hand.  (Note that the tilde (`~`) is not expanded to the user's home directory.  Use `$HOME` instead.)  For example:
+If the argument given to the `--archive` switch begins with `@`, the remainder of the argument will be treated as the path to a JSON file containing an archive specification which will be opened, read and treated as if it had been typed in by hand.  If the first character of the path is a tilde (`~`), it will be expanded to the user's home directory.  For example:
 
 ```
 % cat /home/fred/archive-to-bitbucket.json
