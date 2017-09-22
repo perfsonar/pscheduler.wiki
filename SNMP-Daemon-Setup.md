@@ -39,3 +39,9 @@ SNMPv2-MIB::sysLocation.0 = STRING: Unknown (edit /etc/snmp/snmpd.conf)
 SNMPv2-MIB::sysORLastChange.0 = Timeticks: (2) 0:00:00.02
 ...
 ```
+
+# Interesting and Useful OIDs
+| Name | OID | Type | Description | Sample Value |
+|------|-----|:----:|-------------|--------------|
+|`SNMPv2-MIB::sysName.0`|`.1.3.6.1.2.1.1.5.0`|STRING|System Name|`dev7`|
+|`IF-MIB::ifInOctets.1`|`.1.3.6.1.2.1.2.2.1.10.1`|Counter32|Input octets on first interface|`2644507396`|
