@@ -6,7 +6,7 @@
 
 Edit `/etc/snmp/snmpd.conf`.  Replace the section where views are configured so it reads as follows:
 ```
-# Third, create a view for us to let the group have rights to:                                                                                                                                
+# Third, create a view for us to let the group have rights to:
 #       name           incl/excl     subtree         mask(optional)                                                                 
 view    systemview     included   .1.3.6.1.2.1
 #view    systemview    included   .1.3.6.1.2.1.25.1.1
