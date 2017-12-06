@@ -1,8 +1,6 @@
-**NOTE:  This page describes features slated for release in pScheduler 1.0.2.**
-
 # Introduction
 
-pScheduler's limit system features two identifier types and one limit type which allow the use of the [`jq`](https://stedolan.github.io/jq) language for making decisions about whether or not to allow a task to proceed or as a formatter for date fetched from the Internet.  Jq's _forté_ is for processing the [JSON](http://json.org) data used internally by pScheduler and is applied in much the same way awk(1)` would be used to process text.
+pScheduler's limit system includes several features that use the [`jq`](https://stedolan.github.io/jq) language as a way to add programmability to the system.  Jq's _forté_ is for processing the [JSON](http://json.org) data used internally by pScheduler and is applied in much the same way awk(1)` would be used to process text.
 
 **IMPORTANT NOTE:** Some of the scripts in the examples on this page contain line breaks.  These were added for readability and would not be considered valid JSON.  Scripts need to be a single line when used in a limit configuration.
 
@@ -17,7 +15,9 @@ pScheduler's limit system features two identifier types and one limit type which
 
 ## Formatting jq scripts as JSON
 
-Because pScheduler's limit configuration is itself a JSON file, certain characters used within jq scripts, notably double quotation marks (`"`) and backslashes (`\`) must be escaped with a backslash (e.g., `\"` and `\\`) to be considered valid.
+Because pScheduler's limit configuration is itself a JSON file, certain characters used within jq scripts, notably double quotation marks (`"`), backslashes (`\`) and newlines must be escaped with a backslash (e.g., `\"`, `\\` and `\n`) to be considered valid.
+
+Beginning in perfSONAR 4.1, multi-line scripts can be specified as an array of strings, which makes editing and reading them much easier.
 
 ### Examples
 
@@ -32,6 +32,16 @@ Evaluation of expressions in literal strings:
 ```
 "transform": {
     "script": "1234 as $value | \"Value is \\($value)\""
+}
+```
+
+Specification of the script with multiple lines:
+```
+"transform": {
+    "script": [
+        "1234 as $value",
+        "| \"Value is \\($value)\""
+    ]
 }
 ```
 
@@ -234,3 +244,62 @@ Limit the bandwidth of throughput tests to 500 Mb/s:
     }
 }
 ```
+
+
+# Task Rewriting
+
+**NOTE:  This feature will be available with the release of perfSONAR 4.1.**
+
+If a `rewrite` pair is present in a limit configuration where the `schema` is `2` or later, it will specify a jq transform (see JQTransformSpecification in the JSON dictionary) applied to the task prior to limits being enforced.
+
+Input to the transform's script is a JSON object containing the following pairs:
+
+  * `classifiers` - An array of strings listing the classifiers into which the identifiers fell.
+  * `task` - A task specification (see TaskSpecification in the JSON dictionary), consisting of a `type` and a `spec`.
+  * `task_orig` - A copy of `task` as it existed prior to rewriting for reference.
+
+Any changes to the task should be made in place by modifying `.task.spec` in place and calling the `change()` function described below.  The `.task.type` cannot be changed, and doing so will result in a failure.
+
+Should the script fail for any reason, the incoming task will be rejected with a suitable diagnostic message.  Failure can be forced by calling jq's `error()` function.
+
+**NOTE:**  The rewriter reserves any pair at the top level beginning with an underscore (`_`) for its own use.  Their values should not be examined or altered.
+
+
+## Rewriter Built-In Functions
+
+The following functions will be made available to rewriting scripts:
+
+`change(message)` - Signals that a change has been made to the task and adds the string `message` to the set of diagnostics added to the task's details.  This function must be called at least once if the script modifies `.task.spec` in any way.  Any non-string value for `message` will be passed through jq's `tostring` function.  A value of `null` will result in no message being appended to the diagnostics, although this is strongly discouraged.
+
+
+## Examples
+
+```
+{
+    ...
+    "rewrite": {
+        "script": [
+            "# Recommended so the pipeline statements all begin with |.",
+            ".",
+
+            "# Throttle non-friendlies to 50 Mb/s for throughput",
+            "| if .task.type == \"throughput\"",
+            "    and (",
+            "      (.task.spec.bandwidth == null)",
+            "      or (.task.spec.bandwidth > 50000000)",
+            "    )",
+            "    and (.classifiers | contains([\"friendlies\"]) | not)",
+            "  then",
+            "    .task.spec.bandwidth = 50000000",
+            "    | change(\"Throttled bandwidth to 50 Mb/s\")",
+            "  else",
+            "  .",
+            "  end",
+
+            "# The end.  (This takes care of the no-comma-at-end problem)"
+        ]
+    },
+    ...
+}
+```
+
