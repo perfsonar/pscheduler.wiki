@@ -293,7 +293,7 @@ The following functions will be made available to rewriting scripts:
             "    .task.spec.bandwidth = 50000000",
             "    | change(\"Throttled bandwidth to 50 Mb/s\")",
             "  else",
-            "  .",
+            "    .",
             "  end",
 
             "# The end.  (This takes care of the no-comma-at-end problem)"
