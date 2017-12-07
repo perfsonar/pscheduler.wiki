@@ -311,6 +311,8 @@ Force the minimum duration for certain tests that specify one to 5 seconds:
     ...
     "rewrite": {
         "script": [
+            "import \"pscheduler/iso8601\" as iso;",                                                                                
+
             ".",
 
             "# Hold this in a variable for use where it's not in-context",
