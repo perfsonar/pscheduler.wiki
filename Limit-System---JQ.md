@@ -250,7 +250,7 @@ Limit the bandwidth of throughput tests to 500 Mb/s:
 
 **NOTE:  This feature will be available with the release of perfSONAR 4.1.**
 
-If a `rewrite` pair is present in a limit configuration where the `schema` is `2` or later, it will specify a jq transform (see JQTransformSpecification in the JSON dictionary) applied to the task prior to limits being enforced.
+If a `rewrite` pair is present in a limit configuration where the `schema` is `2` or later and the submission is on a system that is the lead participant, it specifies a jq transform (see JQTransformSpecification in the JSON dictionary) applied to the task prior to limits being enforced.
 
 Input to the transform's script is a JSON object containing the following pairs:
 
@@ -260,9 +260,9 @@ Input to the transform's script is a JSON object containing the following pairs:
 
 Any changes to the task should be made in place by modifying `.task.spec` in place and calling the `change()` function described below.  The `.task.type` cannot be changed, and doing so will result in a failure.
 
-Should the script fail for any reason, the incoming task will be rejected with a suitable diagnostic message.  Failure can be forced by calling jq's `error()` function.
+Should the script fail for any reason, the incoming task will be rejected with a suitable diagnostic message.  Rejection can be forced by calling jq's `error()` function.  It is not recommended that the rewriter script be used to enforce limits.
 
-**NOTE:**  The rewriter reserves any pair at the top level beginning with an underscore (`_`) for its own use.  Their values should not be examined or altered.
+**NOTE:**  The rewriter reserves any pair at the top level beginning with an underscore (`_`) for its own use.  Their contents should not be examined or altered.
 
 
 ## Rewriter Built-In Functions
@@ -273,7 +273,7 @@ The following functions will be made available to rewriting scripts:
 
 
 ## Examples
-
+Throttle the `bandwidth` parameter of `throughput` tests for all but certain groups to 50 Mb/s:
 ```
 {
     ...
@@ -297,6 +297,35 @@ The following functions will be made available to rewriting scripts:
             "  end",
 
             "# The end.  (This takes care of the no-comma-at-end problem)"
+        ]
+    },
+    ...
+}
+```
+
+Force the minimum duration for certain tests that specify one to 5 seconds:
+```
+{
+    ...
+    "rewrite": {
+        "script": [
+            ".",
+
+            "# Hold this in a variable for use where it's not in-context",
+            "| .task.type as $tasktype",
+
+            "# Make some tests run a minimum of 5 seconds",
+            "| if ( [\"idle\", \"idlebgm\", \"idleex\", \"latency\", \"latencybg\", \"throughput\" ]",
+            "       | contains([$tasktype]) )",
+            "    and iso::duration_as_seconds(.task.spec.duration) < 5",
+            "  then",
+            "    .task.spec.duration = \"PT5S\"",
+            "    | change(\"Bumped duration to 5-second minimum\")",
+            "  else",
+            "    .",
+            "  end",
+
+            "# The end."
         ]
     },
     ...
