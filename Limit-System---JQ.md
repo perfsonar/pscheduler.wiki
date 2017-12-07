@@ -275,13 +275,44 @@ The following functions will be made available to rewriting scripts:
 
 
 ## Examples
+
+Force certain tests to operate from a specific interface:
+```
+{
+    ...
+    "rewrite": {
+        "script": [
+            "import \"pscheduler/iso8601\" as iso;",                                                                                
+
+            "# Recommended so the pipeline statements all begin with |.",
+            ".",
+
+            "# Hold this in a variable for use where it's not in-context",
+            "| .task.type as $tasktype",
+
+            "# Force latency onto a specific interface",
+            "| if ( [\"latency\", \"latencybg\" ] | contains([$tasktype]) )",
+            "  then",
+            "    .task.spec.source = \"ps7-latency.example.org\"",
+            "    | change(\"Forced use of interface reserved for latency\")",
+            "  else",
+            "    .",
+            "  end",
+
+            "# The end.  (This takes care of the no-comma-at-end problem)"
+        ]
+    },
+    ...
+}
+```
+
+
 Throttle the `bandwidth` parameter of `throughput` tests for all but certain groups to 50 Mb/s:
 ```
 {
     ...
     "rewrite": {
         "script": [
-            "# Recommended so the pipeline statements all begin with |.",
             ".",
 
             "# Throttle non-friendlies to 50 Mb/s for throughput",
@@ -298,7 +329,7 @@ Throttle the `bandwidth` parameter of `throughput` tests for all but certain gro
             "    .",
             "  end",
 
-            "# The end.  (This takes care of the no-comma-at-end problem)"
+            "# The end."
         ]
     },
     ...
