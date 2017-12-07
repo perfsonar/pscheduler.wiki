@@ -250,28 +250,26 @@ Limit the bandwidth of throughput tests to 500 Mb/s:
 
 **NOTE:  This feature will be available with the release of perfSONAR 4.1.**
 
-If a `rewrite` pair is present in a limit configuration where the `schema` is `2` or later and the submission is on a system that is the lead participant, it specifies a jq transform (see JQTransformSpecification in the JSON dictionary) applied to the task prior to limits being enforced.
+If a `rewrite` pair is present in a limit configuration where the `schema` is `2` or later and the submission is on a system that is the lead participant, it specifies a jq transform (see JQTransformSpecification in the JSON dictionary) applied to the task immediately after initial validation and prior to limit enforcement and tool selection.  **NOTE:**  The rewriter provides a set of functions that are inserted  into the script, all `import` and `include` statements are extracted and relocated in order to the top to maintain correct jq syntax.
 
-Input to the transform's script is a JSON object containing the following pairs:
+Input to the transform's script is a JSON object containing the contents of the task as it was submitted to the server.  The rewriter adds a private pair for its own internal use  (currently named `__REWRITER_PRIVATE__`) which should not be examined or modified.  
 
-  * `classifiers` - An array of strings listing the classifiers into which the identifiers fell.
-  * `task` - A task specification (see TaskSpecification in the JSON dictionary), consisting of a `type` and a `spec`.
-  * `task_orig` - A copy of `task` as it existed prior to rewriting for reference.
+Changes to the task are made by modifying the JSON in place (e.g., `.test.spec.bandwidth = 100000000`) and must be followed by a call to the `change()` function (described below) with a message that will be meaningful to the end user (e.g., `Limited bandwidth to 100 Mb/s`).
 
-Any changes to the task should be made in place by modifying `.task.spec` in place and calling the `change()` function described below.  The `.task.type` cannot be changed, and doing so will result in a failure.
+Conditions that would require that the incoming task be rejected may be dealt with by calling the `reject()` function (described below) with a message that will be meaningful to the end user (e.g., `Cannot use tools whose names contain the letter T`).  Tasks rejected in this way will _not_ be screened by other limits that might have allowed it to proceed, so use this feature carefully.  Also note that rewriting takes place only on the node which is the lead participant, so this mechanism should not be used as a way of enforcing limits.
 
-Should the script fail for any reason, the incoming task will be rejected with a suitable diagnostic message.  Rejection can be forced by calling jq's `error()` function.  It is not recommended that the rewriter script be used to enforce limits.
-
-**NOTE:**  Because the rewriter inserts its built-in functions into the script, all `import` and `include` statements are extracted and relocated in order to the top to maintain correct jq syntax.
-
-**NOTE:**  The rewriter reserves any pair at the top level beginning with an underscore (`_`) for its own use.  Their contents should not be examined or altered.
+Should the script fail when it was run, the incoming task will be rejected with a suitable diagnostic message.
 
 
 ## Rewriter Built-In Functions
 
 The following functions will be made available to rewriting scripts:
 
-`change(message)` - Signals that a change has been made to the task and adds the string `message` to the set of diagnostics added to the task's details.  This function must be called at least once if the script modifies `.task.spec` in any way.  Any non-string value for `message` will be passed through jq's `tostring` function.  A value of `null` will result in no message being appended to the diagnostics, although this is strongly discouraged.
+`change(message)` - Signals that a change has been made to the task and adds the string `message` to the set of diagnostics added to the task's details.  This function must be called at least once if the script modifies the JSON in any way.  Any non-string value for `message` will be passed through jq's `tostring` function.  A value of `null` will result in no message being appended to the diagnostics, although this is strongly discouraged.
+
+`classifiers` - Returns an array of the classifiers into which the node requesting the task were grouped (e.g., `[ "friendlies", "partners" ]`).
+
+`reject(message)` - Signals that the task should be rejected for the reason described by `message`.  Any non-string value for `message` will be passed through jq's `tostring` function.
 
 
 ## Examples
@@ -356,6 +354,32 @@ Force the minimum duration for certain tests that specify one to 5 seconds:
             "  then",
             "    .task.spec.duration = \"PT5S\"",
             "    | change(\"Bumped duration to 5-second minimum\")",
+            "  else",
+            "    .",
+            "  end",
+
+            "# The end."
+        ]
+    },
+    ...
+}
+```
+
+
+Force the repeat interval, if specified, to a minimum of one minute:
+```
+{
+    ...
+    "rewrite": {
+        "script": [
+            "import \"pscheduler/iso8601\" as iso;",                                                                                
+
+            ".",
+            "| if .schedule.repeat != null"
+            "    and iso::duration_as_seconds(.schedule.repeat) < 60",
+            "  then",
+            "    .schedule.repeat = \"PT1M\"",
+            "    | change(\"Bumped repeat to one-minute minimum\")",
             "  else",
             "    .",
             "  end",
