@@ -262,6 +262,8 @@ Any changes to the task should be made in place by modifying `.task.spec` in pla
 
 Should the script fail for any reason, the incoming task will be rejected with a suitable diagnostic message.  Rejection can be forced by calling jq's `error()` function.  It is not recommended that the rewriter script be used to enforce limits.
 
+**NOTE:**  Because the rewriter inserts its built-in functions into the script, all `import` and `include` statements are extracted and relocated in order to the top to maintain correct jq syntax.
+
 **NOTE:**  The rewriter reserves any pair at the top level beginning with an underscore (`_`) for its own use.  Their contents should not be examined or altered.
 
 
