@@ -10,6 +10,8 @@ If directed to the system logs, these files contain relevant information:
 
 ## Error Messages
 
+`Can't find pScheduler or BWCTL on x` - pScheduler was unable to connect to and communicate with the pScheduler on host `x` and the BWCTL backward-compatibility software was unable to do the same.  If the host is believed to be running perfSONAR, this is often caused by a firewall blocking the connection.
+
 `Cannot schedule runs more than x in advance` - Internal Error, possibly related to a difference in the clocks between pScheduler servers.
 
 `Couldn't find a tool in common among the participants` - The participants in a task did not have a common set of tools available to run the test specified for a given task.  (For example, this error will arise when, in a `throughput` test, if one participant offers tools `iperf2` and `iperf3` as able to run a test and the other offers `nuttcp`.)
