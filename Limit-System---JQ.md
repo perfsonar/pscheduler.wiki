@@ -269,6 +269,8 @@ The following functions will be made available to rewriting scripts:
 
 `classifiers` - Returns an array of the classifiers into which the node requesting the task were grouped (e.g., `[ "friendlies", "partners" ]`).
 
+`classifiers_has(value)` - Returns a boolean indicating whether or not the string `value` is one of the classifiers.
+
 `reject(message)` - Signals that the task should be rejected for the reason described by `message`.  Any non-string value for `message` will be passed through jq's `tostring` function.
 
 
