@@ -44,6 +44,8 @@ If directed to the system logs, these files contain relevant information:
 
 `No results returned; may be an internal problem`  - Internal Error
 
+`Run did not complete: x` - The run failed to finish and/or start for reason `x`, where `x` is a [run state](https://github.com/perfsonar/pscheduler/wiki/Run-States).
+
 `Run is gone.  Stopping.` - A run disappeared from a participant's pScheduler server when the runner expected it to be there.  This can happen when a server is rebuilt or reset.
 
 `Run would result in a scheduling conflict` - The lead participant attempted to schedule a run during a time when another was already on the schedule.  Likely an internal error.
