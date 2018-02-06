@@ -4,8 +4,6 @@
 
 pScheduler priorities are integer values, where a larger value takes priority over a smaller one.
 
-When a task is due to start, 
-
 The default priority is `0`.
 
 Task requests can ask for any priority but should not assume 
@@ -30,10 +28,4 @@ Return is an integer with the new priority for the run.
 
 ## Database & Daemons
 
-Conflicts will have to take priority into account.  Do runs get booked if there's a higher-priority run already overlapping, or do we treat those as conflicts?
 
-
-
-## JSON & CLI
-
-Tasks will need a `priority` for the requested priority.
