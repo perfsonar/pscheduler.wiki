@@ -199,10 +199,6 @@ The `rabbitmq` archiver sends raw JSON results to [RabbitMQ](https://www.rabbitm
 
 `routing-key` - Optional.  The routing key to be used when queueing the message.
 
-`template` - Optional.  An arbitrary blob of JSON which will be passed to RabbitMQ instead of the result JSON.  A string pair with a value of `"__RESULT__"` will be replaced with the result.  **NOTE:  This feature will be removed in the 4.0.2 release in favor of [[ transformation | Archiver-Transforms ]], which will appear in that release.**
-
-It is recommended that the transformation feature to be released in version 4.0.2 be used instead of this.**
-
 `retry-policy` - Optional. Describes how to retry failed attempts to submit the measurement to esmond before giving up.  The default behavior is to try once and then give up.
 
 
@@ -213,11 +209,6 @@ It is recommended that the transformation feature to be released in version 4.0.
     "data": {
         "_url": "amqp://rabbithole.example.org/",
         "routing-key": "bugs",
-        "template": {
-            "type": "measurement-result",
-            "format": "pscheduler",
-            "message": "__RESULT__"
-        }
         "retry-policy": [
             { "attempts": 5,  "wait": "PT1S" },
             { "attempts": 5,  "wait": "PT3S" }
