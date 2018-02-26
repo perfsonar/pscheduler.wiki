@@ -98,6 +98,26 @@ Archive specifications can be added to a JSON task specification as an array of 
 (Note that the `.` in the command above is a placeholder for the test type, which is imported from `mytask.json`.)
 
 
+# Archiving Globally
+
+pScheduler can be configured to apply an archive specification to every run it performs by placing each one in a file in `/etc/pscheduler/default-archives`.  Files must be readable by the `pscheduler` user.
+
+For example, this file will use the HTTP archiver to post the results of all throughput tests to `https://host.example.com/place/to/post`:
+
+```
+{
+    "archiver": "http",
+    "data": {
+        "_url": "https://host.example.com/place/to/post",
+        "op": "post",
+    },
+    "transform": {
+        "script": ""if (.test.type == \"throughput\") then . else null end""
+    }
+    "ttl": "PT5M"
+}
+```
+
 
 # Archivers
 
