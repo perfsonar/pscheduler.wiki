@@ -98,9 +98,14 @@ Archive specifications can be added to a JSON task specification as an array of 
 (Note that the `.` in the command above is a placeholder for the test type, which is imported from `mytask.json`.)
 
 
+# Archiving in Meshes
+
+perfSONAR's MeshConfig is not capable of using any archiving mechanism other than Esmond.  When perfSONAR 4.1 is released, it will include _pSConfig_, which will be able to use the full archiving capabilities of pScheduler.
+
+
 # Archiving Globally
 
-pScheduler can be configured to apply an archive specification to every run it performs by placing each one in a file in `/etc/pscheduler/default-archives`.  Files must be readable by the `pscheduler` user.
+pScheduler can be configured to apply an archive specification to every run it performs on a host by placing each one in a file in `/etc/pscheduler/default-archives`.  Files must be readable by the `pscheduler` user.
 
 For example, this file will use the HTTP archiver to post the results of all throughput tests to `https://host.example.com/place/to/post`:
 
