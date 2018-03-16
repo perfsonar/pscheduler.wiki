@@ -70,6 +70,18 @@ GET /pscheduler/hostname HTTP/1.1
 "pscheduler6.example.org"
 ```
 
+## `/mtu-safe` - Check if the MTU to another host is safe (Since API 4)
+### GET
+Determines whether the MTU along the path named by the argument `dest` is considered safe for use.  An unsafe path is one where the MTU falls below the one being used by the server.  The determination of the path MTU is made using `tracepath(8)`.
+```
+GET /pscheduler/mtu?dest=ps2.example.org HTTP/1.1
+
+{
+    "safe": true",
+    "message": "1500+"
+}
+```
+
 ## `/schedule-horizon` - Schedule Horizon (Since API 1)
 ### GET
 Retrieves the amount of time in advance that this server is willing to schedule task runs.  Returns a string containing an ISO 8601 duration.
