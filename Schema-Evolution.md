@@ -46,10 +46,12 @@ This is usually done an outer object, such as the task specification above, has 
 
 ## Validation
 
+All of the JSON processed by pScheduler, at the core and in its plugins, is validated using JSON Schema.  The validator original version of our strawman test specification would look like this:
+
 ```
 {
     ...
-    "MyTaskSpecification_V1": {
+    "MyTestSpecification": {
         "type": "object",
         "properties": {
             "schema": { "type": "integer", "enum": [ 1 ] }
@@ -57,7 +59,24 @@ This is usually done an outer object, such as the task specification above, has 
         },
         "required": [ "old-thing" ]
     },
-    "MyTaskSpecification_V2": {
+    ...
+}
+```
+
+Once the specification undergoes its first revision, it is split into two copies, each given a version suffix, and tied together by making both of them valid:
+
+```
+{
+    ...
+    "MyTestSpecification_V1": {
+        "type": "object",
+        "properties": {
+            "schema": { "type": "integer", "enum": [ 1 ] }
+            "old-thing": { "$ref": "#/pScheduler/String" }
+        },
+        "required": [ "old-thing" ]
+    },
+    "MyTestSpecification_V2": {
         "type": "object",
         "properties": {
             "schema": { "type": "integer", "enum": [ 2 ] }
@@ -66,12 +85,44 @@ This is usually done an outer object, such as the task specification above, has 
         },
         "required": [ "schema", "old-thing", "new-thing" ]
     },
-    "MyTaskSpecification": {
+    "MyTestSpecification": {
         "anyOf": [
-            { "$ref": "#/pScheduler/MyTaskSpecification_V1" },
-            { "$ref": "#/pScheduler/MyTaskSpecification_V2" }
+            { "$ref": "#/pScheduler/MyTestSpecification_V1" },
+            { "$ref": "#/pScheduler/MyTestSpecification_V2" }
             ]
         },
     ...
 }
+```
+Note that the `_V2` variant of the specification requires a `schema` and that it be `2` where the `_V1` variant makes it optional because the default is `1`.
+
+## Generation of JSON
+
+Any code which generates JSON should produce the lowest `schema` value required for what it produced to be considered valid and not just apply the largest value possible.
+
+The pScheduler library provides a `HighInteger` class that can be used to keep track of the highest schema required while producing JSON.  For example:
+```
+spec = { }
+schema = pscheduler.HighInteger(1)
+if options.old_thing:
+    spec["old-thing"] = options.old_thing
+    # No need to set the schema here.  It's already 1.
+if options.new_thing:
+    spec["new-thing"] = options.new_thing
+    schema.set(2)
+if options.newer_thing:
+    spec["newer-thing"] = options.newer_thing
+    schema.set(3)
+
+spec["schema"] = schema.value()
+```
+This code will produce JSON with a `schema` that reflects the set of options used.  For example, if only `newer_thing` is present, the `schema` will be `3` because that option was not introduced until version 3 of the schema.  Similarly, using only `new_thing` will produce a `schema` of `2` and neither will produce `1` because that's the highest required.
+
+
+## Parsing of JSON
+
+All plugin methods using the `json_load()` function in the pScheduler library to parse JSON.  The `max_schema` parameter will look for a top-level `schema` value less than or equal to the number specified and throw and exception or exit with an error if the input contains anything higher.
+ 
+```
+input = pscheduler.json_load(exit_on_error=True, max_schema=2)
 ```
