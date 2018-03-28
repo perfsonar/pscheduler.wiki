@@ -6,6 +6,7 @@ Errors marked _Internal Error_ indicate bugs in the pScheduler software.  Please
 
 If directed to the system logs, these files contain relevant information:
  * `/var/log/pscheduler/pscheduler.log`.
+ * `/var/log/httpd/error_log`
  * `/var/log/httpd/ssl_error_log`
 
 ## Error Messages
