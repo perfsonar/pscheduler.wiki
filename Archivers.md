@@ -1,3 +1,7 @@
+# This page has moved to http://docs.perfsonar.net/release_candidates/4.1b1/pscheduler_ref_archivers.html
+
+
+
 # Introduction
 
 pScheduler's architecture features the concept of _archivers_, which send completed measurement results elsewhere for storage or processing.  Archivers are plugins, which means the set of destinations available for use with pScheduler can be easily expanded.
@@ -352,5 +356,4 @@ Note that some archiver plugins, notably `esmond`, may expect the input to be in
         "script": "if (.test.type == \"trace\") then { \"test\": .test.type, \"from\": .participants[0], \"to\": .test.spec.dest,  \"id\": .id, \"start\": .schedule.start, \"ips\": [ .result.paths[0] | .[].ip ] } else null end"
     }
 ```
-
 
