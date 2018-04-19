@@ -1,3 +1,6 @@
+# This page has moved to http://docs.perfsonar.net/release_candidates/4.1b1/pscheduler_ref_contexts.html
+
+
 **NOTE:  This page is a work in progress.**
 
 **NOTE:  This page describes a feature which has not been released.**
@@ -145,4 +148,3 @@ This context changer has no data.
     "data": { }
 }
 ```
-
