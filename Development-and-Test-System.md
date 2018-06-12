@@ -69,6 +69,8 @@ Other than the installation of finished packages, the build process does not pro
 
 Once you have a system configured as described above, build and install pScheduler by doing the following:
 
+**NOTE:  There are some (temporary) dependency problems with the TWAMP tools that will cause builds to fail.  You can avoid these problems by editing `scripts/RPM-BUILD-ORDER.m4` and commenting out the `pscheduler-tool-twping` line before running `make`.**
+
 1. Log in as `root`
 1. Clone the sources from GitHub using whichever is appropriate:
   * `git clone https://github.com/perfsonar/pscheduler.git`
