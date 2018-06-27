@@ -1,3 +1,5 @@
+**NOTE:  This is legacy content that has been migrated into the perfSONAR documentation.**
+
 # Introduction
 
 pScheduler's limit system includes several features that use the [`jq`](https://stedolan.github.io/jq) language as a way to add programmability to the system.  Jq's _forté_ is for processing the [JSON](http://json.org) data used internally by pScheduler and is applied in much the same way awk(1)` would be used to process text.
