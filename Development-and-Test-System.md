@@ -9,9 +9,10 @@ Development and test are supported on Red Hat Enterprise Linux and CentOS versio
 
 # System Reqirements
 
-* 32- or 64-bit Intel CPU.  (64-bit recommended)
+* 64-bit Intel CPU
+  * Any architecture that can run RHEL or CentOS should work, but development and testing has been done on Intel. 
 * 2 GiB DRAM
-* 10 GB disk
+* 8 GB disk
 * Network connection which can reach the Internet, specifically GitHub, the PostgreSQL YUM repository at http://download.postgresql.org and a RHEL or CentOS mirror.
 
 
@@ -40,7 +41,6 @@ Before creating a VM, collect the following information, which will be substitut
 1. Select the `Minimal` software set for installation.  (Make sure to use `Minimal` and not `Minimal Desktop` or the default, which is described as being minimal.)
 1. Finish the installation and reboot.
 1. Log in as `root`.
-1. On CentOS 6, `yum -y install openssh-clients`
 1. `yum -y upgrade`
 1. `poweroff`
 1. For VirtualBox guests on Linux or OS X where you wish to have your account and home directory available:
