@@ -1,6 +1,6 @@
 # Introduction
 
-Development and test are supported on Red Hat Enterprise Linux and CentOS versions 6._x_ and 7._x_.  Note that for third-party tools maintained by Internet2, packages are not yet available for 7._x_.
+Development and test are supported on Red Hat Enterprise Linux and CentOS version 7._x_.
 
 **NOTE:**  This procedure is intended to produce a standalone development environment for pScheduler and should not be done on an existing perfSONAR system.
 
@@ -55,8 +55,7 @@ Before creating a VM, collect the following information, which will be substitut
 1. Boot the system.
 1. SSH into the machine as `root`.
 1. `curl -s -O https://raw.githubusercontent.com/perfsonar/pscheduler/master/scripts/system-prep`
-1. For VirtualBox guests on Linux or OS X where you wish to have your account and home directory available:
-  * Edit `system-prep` and uncomment and configure the four environment variables at the top.
+1. For VirtualBox guests on Linux or OS X where you wish to have your account and home directory available, edit `system-prep` and uncomment and configure the four environment variables at the top.
 1. `sh ./system-prep`
 
 If the system is a virtual machine, this is a good point to create a snapshot or export it as an appliance.
