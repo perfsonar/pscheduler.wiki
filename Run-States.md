@@ -18,6 +18,8 @@
 
 **Non-Starter** - The run was due to be scheduled but was not because of limit constraints or one of the participants being unable to schedule it.
 
+**Preempted** - The run was preempted by another with higher priority.  (4.2 and later)
+
 **Canceled** - The run was part of a task that was canceled using the `pscheduler cancel` command or via the API.
 
 ## Unused States
@@ -25,5 +27,3 @@
 These states are placeholders for future features and will not appear in runs conducted by the current version of pScheduler:
 
 **Cleanup** - pScheduler is performing post-meaurement cleanup.
-
-**Preempted** - The run was preempted by another with higher priority.
