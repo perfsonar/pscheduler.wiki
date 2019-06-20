@@ -34,38 +34,53 @@ Some registrations may be placeholders for future projects.
 | `changefail` | Context | | |
 | `changenothing` | Context | | |
 | `clock` | Test | | |
+| `curl` | Tool | | |
+| `disk` | Test | | |
 | `dns` | Test | | |
 | `dnspy` | Tool | | |
 | `esmond` | Archiver | | |
 | `failer` | Archiver | | |
+| `globus` | Tool | | |
 | `http` | Archiver | | |
 | `idle` | Test | | |
 | `idlebgm` | Test | | |
 | `idleex` | Test | | |
 | `iperf2` | Tool | | |
 | `iperf3` | Tool | | |
+| `kafka` | Archiver | | |
 | `latency` | Test | | |
 | `latencybg` | Test | | |
+| `linuxnns` | Context | | |
+| `linuxvrf` | Context | | |
+| `net` | Tool | | |
+| `netreach` | Test | | |
+| `nmapreach` | Tool | | |
 | `nuttcp` | Tool | | |
 | `owping` | Tool | | |
 | `paris-traceroute` | Tool | | |
 | `ping` | Tool | | |
 | `powstream` | Tool | | |
 | `psclock` | Tool | | |
+| `psurl` | Tool | | |
 | `pundit` | Archiver | [PuNDIT Project](http://pundit.gatech.edu) | [PuNDIT Project](mailto:pundit@gatech.edu) |
+| `pysnmp` | Tool | | |
 | `rabbitmq` | Archiver | | |
 | `rtt` | Test | | |
 | `simplestream` | Test | | |
 | `simplestreamer` | Tool | | |
 | `sleep` | Tool | | |
 | `sleepbgm` | Tool | | |
+| `snmpget` | Test | | |
+| `snmpgetbgm` | Test | | |
+| `snmpset` | Test | | |
+| `snmptrap` | Archiver | | |
 | `snooze` | Tool | | |
 | `syslog` | Archiver | | |
 | `throughput` | Test | | |
 | `trace` | Test | | |
 | `tracepath` | Tool | | |
 | `traceroute` | Tool | | |
-
+| `twping` | Tool | | |
 
 
 
