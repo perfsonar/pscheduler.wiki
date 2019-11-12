@@ -51,6 +51,8 @@ If directed to the system logs, these files contain relevant information:
 
 `Run is gone.  Stopping.` - A run disappeared from a participant's pScheduler server when the runner expected it to be there.  This can happen when a server is rebuilt or reset.
 
+`Run was preempted.` - A task with a higher priority had a run scheduled at the same time and this one was canceled because of it.
+
 `Run would result in a scheduling conflict` - The lead participant attempted to schedule a run during a time when another was already on the schedule.  Likely an internal error.
 
 `Starting x later than scheduled` - A run was delayed far enough beyond its scheduled start time that it may not execute properly.  This is often the result of high system load.
