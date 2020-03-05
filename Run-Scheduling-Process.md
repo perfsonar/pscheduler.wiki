@@ -15,7 +15,7 @@ The database in each pScheduler node contains a table with all runs which have b
 
 The lead participant calculates the acceptable range of times for a run to occur.  This range begins at what would be the ideal start time and ends at the ideal end time (ideal start time plus run duration) plus any allowable slip.  For example, a 10-second run with an ideal start time of 12:00:00 and five minutes of slip would have an acceptable range of `[12:00:00, 12:05:10)`.
 
-The lead participant asks all participants (including itself) to propose time ranges for a run of the task that are at least as long as the run duration and can run in parallel with other runs (see [Scheduling Classes](Scheduling-Classes)).
+The lead participant asks all participants (including itself) to propose time ranges for a run of the task that are at least as long as the run duration, fall within the acceptable range and can run in parallel with other runs (see [Scheduling Classes](Scheduling-Classes)).
 
 The lead participant calculates a set of the intersections between its own proposals and those of the other participants.  This set represents the possible times the run can happen on all participants.  If the set is empty, scheduling fails.
 
