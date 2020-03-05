@@ -1,5 +1,3 @@
-## Scheduling Classes
-
 There are four scheduling classes:
 
 `background` and `background-multi` - Background tests that produce single and multiple (streaming) results.  These run in parallel with anything else.
