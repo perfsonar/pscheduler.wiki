@@ -1,5 +1,3 @@
-# The Run Scheduling Process
-
 ## Task Selection
 
 The scheduler gathers a list of tasks which have not run enough times to meet their maximum and do not have runs scheduled up to the scheduling horizon (nominally 24 hours) and are not already currently being scheduled.
