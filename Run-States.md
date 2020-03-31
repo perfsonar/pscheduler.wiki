@@ -4,7 +4,7 @@
 
 **On Deck** - pScheduler has made last-minute preparations for the run and is waiting for its scheduled time to arrive.  (This term has its origins in [American Baseball](https://en.wikipedia.org/wiki/On-deck).)
 
-**Running** - The run is being performed.
+**Running** - The run is being performed or on the verge of being performed.
 
 **Finished** - The run has completed successfully.
 
