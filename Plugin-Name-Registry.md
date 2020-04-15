@@ -42,6 +42,7 @@ Some registrations may be placeholders for future projects.
 | `failer` | Archiver | | |
 | `globus` | Tool | | |
 | `http` | Archiver | | |
+| `http` | Test | | |
 | `idle` | Test | | |
 | `idlebgm` | Test | | |
 | `idleex` | Test | | |
@@ -62,6 +63,7 @@ Some registrations may be placeholders for future projects.
 | `powstream` | Tool | | |
 | `psclock` | Tool | | |
 | `psurl` | Tool | | |
+| `pysmmp` | Tool | | |
 | `pundit` | Archiver | [PuNDIT Project](http://pundit.gatech.edu) | [PuNDIT Project](mailto:pundit@gatech.edu) |
 | `pysnmp` | Tool | | |
 | `rabbitmq` | Archiver | | |
@@ -81,6 +83,3 @@ Some registrations may be placeholders for future projects.
 | `tracepath` | Tool | | |
 | `traceroute` | Tool | | |
 | `twping` | Tool | | |
-
-
-
