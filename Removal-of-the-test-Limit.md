@@ -18,7 +18,7 @@ The limit configuration that will ship with perfSONAR 5.0 can be downloaded [her
 
 ### Using the Rewriter to Set Default Values
 
-Where the throughput tools used to infer a value for the `bandwidth` parameter based on the limits passed, that process must now take place explicitly in the limit configuration using the [rewriter](https://docs.perfsonar.net/config_pscheduler_limits.html#task-rewriting-what-should-be-changed).
+Where the throughput tools used to infer a default value for the `bandwidth` parameter based on the limits passed, that process must now take place explicitly in the limit configuration using the [rewriter](https://docs.perfsonar.net/config_pscheduler_limits.html#task-rewriting-what-should-be-changed).
 
 This is an example segment of the `rewrite` section that would carry out that operation:
 
