@@ -216,4 +216,25 @@ Note:  This will need to be revised, as it doesn't allow for tool plugins that c
 
 ## Context Plugins
 
-TODO
+### change
+```
+{
+    "data": {
+        "#": "Type-specific data for plugin's archiver",
+        "param-1": "value-1",
+        "param-2": "value-2"
+    },
+
+    "#": "Program to execute after context change",
+    "exec": "/foo/bar/baz"
+}
+```
+
+### data-is-valid
+```
+{
+    "#": "Type-specific data for context",
+    "param-1": "value-1",
+    "param-2": "value-2"
+}
+```
