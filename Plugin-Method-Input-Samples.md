@@ -220,7 +220,7 @@ Note:  This will need to be revised, as it doesn't allow for tool plugins that c
 ```
 {
     "data": {
-        "#": "Type-specific data for plugin's archiver",
+        "#": "Type-specific data for plugin's context",
         "param-1": "value-1",
         "param-2": "value-2"
     },
