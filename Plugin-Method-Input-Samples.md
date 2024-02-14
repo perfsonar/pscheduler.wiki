@@ -75,13 +75,14 @@ This method takes an optional command-line argument, the MIME type for the outpu
 
 ### duration
 
-Note:  This will need to be revised, as it doesn't allow for tool plugins that can run more than one test type.
-
 ```
 {
-    "#": "Test spec for test to be run",
-    "param-1": "value-1",
-    "param-2": "value-2"
+    "type": "test-type",
+    "spec": {
+        "#": "Test spec for test to be run",
+        "param-1": "value-1",
+        "param-2": "value-2"
+    }
 }
 ```
 
