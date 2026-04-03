@@ -6,9 +6,11 @@
 
 **Running** - The run is being performed or on the verge of being performed.
 
+**Cleanup** - pScheduler is performing post-meaurement cleanup.
+
 **Finished** - The run has completed successfully.
 
-## Errors
+## Error States
 
 **Failed** - The run completed, but one or more of the participants experienced a failure and did not produce a result.
 
@@ -21,9 +23,3 @@
 **Preempted** - The run was preempted by another with higher priority.  (4.2 and later)
 
 **Canceled** - The run was part of a task that was canceled using the `pscheduler cancel` command or via the API.
-
-## Unused States
-
-These states are placeholders for future features and will not appear in runs conducted by the current version of pScheduler:
-
-**Cleanup** - pScheduler is performing post-meaurement cleanup.
